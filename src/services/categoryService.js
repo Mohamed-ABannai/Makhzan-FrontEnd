@@ -1,34 +1,46 @@
 import api from './api';
 
-async function getCategories() {
-  const response = await api.get('/categories');
-  return response.data;
+export async function getCategories() {
+  try {
+    const response = await api.get('/categories');
+    return response.data;
+  } catch (error) {
+    return 'Error fetching categories';
+  }
 }
 
-async function getCategory(id) {
-  const response = await api.get(`/categories/${id}`);
-  return response.data;
+export async function getCategory(id) {
+  try {
+    const response = await api.get(`/categories/${id}`);
+    return response.data;
+  } catch (error) {
+    return 'Error fetching category';
+  }
 }
 
-async function createCategory(formData) {
-  const response = await api.post('/categories', formData);
-  return response.data;
+export async function createCategory(formData) {
+  try {
+    const response = await api.post('/categories', formData);
+    return response.data;
+  } catch (error) {
+    return 'Error creating category';
+  }
 }
 
-async function updateCategory(id, formData) {
-  const response = await api.put(`/categories/${id}`, formData);
-  return response.data;
+export async function updateCategory(id, formData) {
+  try {
+    const response = await api.put(`/categories/${id}`, formData);
+    return response.data;
+  } catch (error) {
+    return 'Error updating category';
+  }
 }
 
-async function deleteCategory(id) {
-  const response = await api.delete(`/categories/${id}`);
-  return response.data;
+export async function deleteCategory(id) {
+  try {
+    const response = await api.delete(`/categories/${id}`);
+    return response.data;
+  } catch (error) {
+    return 'Error deleting category';
+  }
 }
-
-export {
-  getCategories,
-  getCategory,
-  createCategory,
-  updateCategory,
-  deleteCategory,
-};

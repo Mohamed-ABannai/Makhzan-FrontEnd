@@ -1,39 +1,50 @@
 import api from './api';
 
-async function getInventory() {
-  const response = await api.get('/inventory');
-  return response.data;
+export async function getInventory() {
+  try {
+    const response = await api.get('/inventory');
+    return response.data;
+  } catch (error) {
+    return 'Error fetching inventory';
+  }
 }
 
-async function getInventoryItem(id) {
-  const response = await api.get(`/inventory/${id}`);
-  return response.data;
+export async function getInventoryItem(id) {
+  try {
+    const response = await api.get(`/inventory/${id}`);
+    return response.data;
+  } catch (error) {
+    return 'Error fetching inventory item';
+  }
 }
 
-async function createInventoryItem(formData) {
-  const response = await api.post('/inventory', formData);
-  return response.data;
+export async function createInventoryItem(formData) {
+  try {
+    const response = await api.post('/inventory', formData);
+    return response.data;
+  } catch (error) {
+    return 'Error creating inventory item';
+  }
 }
 
-async function updateInventoryItem(id, formData) {
-  const response = await api.put(`/inventory/${id}`, formData);
-  return response.data;
+export async function updateInventoryItem(id, formData) {
+  try {
+    const response = await api.put(`/inventory/${id}`, formData);
+    return response.data;
+  } catch (error) {
+    return 'Error updating inventory item';
+  }
 }
 
-async function deleteInventoryItem(id) {
-  const response = await api.delete(`/inventory/${id}`);
-  return response.data;
+export async function deleteInventoryItem(id) {
+  try {
+    const response = await api.delete(`/inventory/${id}`);
+    return response.data;
+  } catch (error) {
+    return 'Error deleting inventory item';
+  }
 }
 
-function getInventoryImageUrl(id) {
+export function getInventoryImageUrl(id) {
   return `${import.meta.env.VITE_BACK_END_SERVER_URL}/inventory/${id}/image`;
 }
-
-export {
-  getInventory,
-  getInventoryItem,
-  createInventoryItem,
-  updateInventoryItem,
-  deleteInventoryItem,
-  getInventoryImageUrl,
-};
