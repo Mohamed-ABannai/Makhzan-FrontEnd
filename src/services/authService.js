@@ -17,7 +17,6 @@ function logout(){
 }
 
 export {
-  signUp,
   signIn,
   logout
 };
