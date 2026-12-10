@@ -4,7 +4,11 @@ export  async function addStaff(formData) {
 
     try {
 
-        const response = await api.post('/users', formData)
+        const response = await api.post('/users', formData, {
+            headers: {
+                'Content-Type': 'multipart/form-data'
+            }
+        })
         return response.data
     } catch (error) {
 
