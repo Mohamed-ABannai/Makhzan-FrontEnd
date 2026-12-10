@@ -1,6 +1,6 @@
 import api from "./api";
 
-export default async function addCustomer(formData) {
+export  async function addCustomer(formData) {
 
     try {
 
@@ -14,7 +14,7 @@ export default async function addCustomer(formData) {
 
 }
 
-export default async function getCustomers() {
+export  async function getCustomers() {
 
     try {
 
@@ -28,7 +28,7 @@ export default async function getCustomers() {
 
 }
 
-export default async function getCustomerById(id) {
+export  async function getCustomerById(id) {
 
     try {
 
@@ -42,7 +42,7 @@ export default async function getCustomerById(id) {
 
 }
 
-export default async function updateCustomer(id,formData) {
+export  async function updateCustomer(id,formData) {
 
     try {
 
@@ -56,7 +56,7 @@ export default async function updateCustomer(id,formData) {
 
 }
 
-export default async function deleteCustomer(id) {
+export  async function deleteCustomer(id) {
 
     try {
 
