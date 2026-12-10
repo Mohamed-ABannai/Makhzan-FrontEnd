@@ -11,7 +11,6 @@ function Navbar({ user, handleLogout }) {
       <button onClick={handleLogout}>Sign Out</button>
       </>) : 
       (<>
-        <Link to='/sign-up'>Sign Up</Link>
         <Link to='/sign-in'>Sign In</Link>
       </>)}
     </nav>
