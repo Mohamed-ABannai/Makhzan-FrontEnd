@@ -1,74 +1,99 @@
-const groups = [
-  ["WORKSPACE", [["Dashboard", "▦"]]],
-  [
-    "OPERATIONS",
-    [
-      ["Inventory", "□"],
-      ["Categories", "▧"],
-      ["Suppliers", "◇"],
-      ["Customers", "◎"],
-      ["Invoices", "▤"],
-    ],
-  ],
-  [
-    "ADMINISTRATION",
-    [
-      ["Staff Management", "♙"],
-      ["My Profile", "◉"],
-    ],
-  ],
-];
-export default function Sidebar({
-  open,
-  section,
-  onSelect,
-  onLogout,
-  onClose,
-}) {
+import { NavLink } from "react-router";
+import {
+  LayoutDashboard,
+  Layers,
+  Package,
+  ReceiptText,
+  Users,
+  Truck,
+  ShieldCheck,
+  LogOut,
+} from "lucide-react";
+
+import Logo from "../assets/images/Makhzan-erp.png";
+import "./Sidebar.css";
+
+function Sidebar({ user, handleLogout }) {
   return (
-    <>
-      {open && (
-        <button
-          className="mk-overlay"
-          onClick={onClose}
-          aria-label="Close menu"
-        />
-      )}
-      <aside className={"mk-sidebar" + (open ? " mk-open" : "")}>
-        <div className="mk-brand">
-          <span className="mk-logo">M</span>
-          <div>
-            MAKHZAN<small>ERP WORKSPACE</small>
+    <aside className="sidebar">
+      <NavLink to="/dashboard" className="sidebar-brand">
+        <img src={Logo} alt="Makhzan Logo" className="sidebar-logo" />
+
+        <div className="brand-text">
+          <h2>Makhzan</h2>
+          <span>Warehouse ERP</span>
+        </div>
+      </NavLink>
+
+      <nav className="sidebar-navigation">
+        <p className="sidebar-label">Workspace</p>
+
+        <NavLink to="/dashboard" end className="sidebar-link">
+          <LayoutDashboard size={20} />
+          <span>Overview</span>
+        </NavLink>
+
+        <NavLink to="/dashboard/categories" className="sidebar-link">
+          <Layers size={20} />
+          <span>Categories</span>
+        </NavLink>
+
+        <NavLink to="/dashboard/inventory" className="sidebar-link">
+          <Package size={20} />
+          <span>Inventory</span>
+        </NavLink>
+
+        <NavLink to="/dashboard/invoices" className="sidebar-link">
+          <ReceiptText size={20} />
+          <span>Invoices</span>
+        </NavLink>
+
+        <NavLink to="/dashboard/customers" className="sidebar-link">
+          <Users size={20} />
+          <span>Customers</span>
+        </NavLink>
+
+        <NavLink to="/dashboard/suppliers" className="sidebar-link">
+          <Truck size={20} />
+          <span>Suppliers</span>
+        </NavLink>
+
+        {user?.role === "admin" && (
+          <div className="sidebar-admin">
+            <p className="sidebar-label">Administration</p>
+
+            <NavLink to="/dashboard/staff" className="sidebar-link">
+              <ShieldCheck size={20} />
+              <span>Staff Management</span>
+            </NavLink>
           </div>
+        )}
+      </nav>
+
+      <div className="sidebar-footer">
+        <div className="sidebar-avatar">
+          {user?.username?.charAt(0).toUpperCase()}
         </div>
-        <div className="mk-workspace">
-          <span className="mk-dot" /> Admin workspace
+
+        <div className="sidebar-user">
+          <span className="sidebar-username">{user?.username}</span>
+
+          <span className="sidebar-role">
+            {user?.role === "admin" ? "Administrator" : "Staff"}
+          </span>
         </div>
-        <nav aria-label="Main navigation">
-          {groups.map(([label, items]) => (
-            <div className="mk-navgroup" key={label}>
-              <small>{label}</small>
-              {items.map(([name, icon]) => (
-                <button
-                  key={name}
-                  className={section === name ? "mk-active" : ""}
-                  aria-current={section === name ? "page" : undefined}
-                  onClick={() => onSelect(name)}
-                >
-                  <span>{icon}</span>
-                  {name}
-                </button>
-              ))}
-            </div>
-          ))}
-        </nav>
-        <div className="mk-sidebar-bottom">
-          <button onClick={onLogout}>
-            <span>↪</span> Sign out
-          </button>
-          <small>MAKHZAN · ERP SYSTEM</small>
-        </div>
-      </aside>
-    </>
+
+        <button
+          className="sidebar-logout"
+          onClick={handleLogout}
+          title="Sign out"
+          aria-label="Sign out"
+        >
+          <LogOut size={19} />
+        </button>
+      </div>
+    </aside>
   );
 }
+
+export default Sidebar;
