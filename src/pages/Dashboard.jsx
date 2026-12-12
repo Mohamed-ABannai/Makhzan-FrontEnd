@@ -1,58 +1,64 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router';
-import { getInventory } from '../services/inventoryService';
-import { getInvoices } from '../services/invoiceService';
-import { getCategories } from '../services/categoryService';
+import { useEffect, useState } from "react";
+import { Link } from "react-router";
+import { getInventory } from "../services/inventoryService";
+import { getInvoices } from "../services/invoiceService";
+import { getCategories } from "../services/categoryService";
 
 export default function Dashboard({ user }) {
   const [items, setItems] = useState([]);
   const [invoices, setInvoices] = useState([]);
   const [categories, setCategories] = useState([]);
 
-  useEffect(() => {
-    async function loadDashboard() {
-      try {
-        const [invData, orderData, catData] = await Promise.all([
-          getInventory(),
-          getInvoices(),
-          getCategories(),
-        ]);
-        setItems(invData);
-        setInvoices(orderData);
-        setCategories(catData);
-      } catch (err) {
-        console.error(err);
-      }
+  async function loadDashboard() {
+    try {
+      const [invData, orderData, catData] = await Promise.all([
+        getInventory(),
+        getInvoices(),
+        getCategories(),
+      ]);
+      setItems(invData);
+      setInvoices(orderData);
+      setCategories(catData);
+    } catch (err) {
+      console.error(err);
     }
+  }
+  
+  useEffect(() => {
     loadDashboard();
   }, []);
 
-  const totalRevenue = invoices.reduce((sum, inv) => sum + (inv.totalAmount || 0), 0);
+  const totalRevenue = invoices.reduce(
+    (sum, inv) => sum + (inv.totalAmount || 0),
+    0,
+  );
   const lowStockItems = items.filter((item) => item.quantity <= item.minStock);
 
   const stats = [
     {
       value: `${totalRevenue.toFixed(2)} BHD`,
       label: `Revenue from ${invoices.length} Invoices`,
-      color: 'primary',
+      color: "primary",
       percent: Math.min(100, invoices.length * 10),
     },
     {
       value: items.length,
-      label: 'Products in Inventory',
-      color: 'info',
+      label: "Products in Inventory",
+      color: "info",
       percent: Math.min(100, items.length * 5),
     },
     {
       value: lowStockItems.length,
-      label: 'Low-Stock Alerts',
-      color: 'secondary',
-      percent: items.length ? Math.round((lowStockItems.length / items.length) * 100) : 0,
+      label: "Low-Stock Alerts",
+      color: "secondary",
+      percent: items.length
+        ? Math.round((lowStockItems.length / items.length) * 100)
+        : 0,
     },
     {
       value: categories.length,
-      label: 'Active Categories',
-      color: 'warning',
+      label: "Active Categories",
+      color: "warning",
       percent: Math.min(100, categories.length * 15),
     },
   ];
@@ -73,7 +79,7 @@ export default function Dashboard({ user }) {
           <Link to="/invoices" className="btn btn-outline-neutral no-underline">
             + New Invoice
           </Link>
-          {user.role === 'admin' && (
+          {user.role === "admin" && (
             <Link to="/inventory" className="btn btn-primary no-underline">
               + Add Product
             </Link>
@@ -131,9 +137,9 @@ export default function Dashboard({ user }) {
                   {invoices.slice(0, 5).map((inv) => (
                     <tr key={inv._id}>
                       <td className="font-medium">
-                        {inv.customer?.shopName || 'Customer'}
+                        {inv.customer?.shopName || "Customer"}
                       </td>
-                      <td>{inv.createdBy?.username || '—'}</td>
+                      <td>{inv.createdBy?.username || "—"}</td>
                       <td>{inv.items?.length || 0} items</td>
                       <td className="text-end font-semibold">
                         {inv.totalAmount?.toFixed(2)} BHD
@@ -166,7 +172,9 @@ export default function Dashboard({ user }) {
                   className="flex items-center justify-between rounded-lg bg-subtle p-3"
                 >
                   <div>
-                    <p className="mb-0.5 font-medium text-default">{item.name}</p>
+                    <p className="mb-0.5 font-medium text-default">
+                      {item.name}
+                    </p>
                     <p className="mb-0 text-xs text-muted">SKU: {item.sku}</p>
                   </div>
                   <span className="badge bg-secondary-lighter text-secondary-dark">
