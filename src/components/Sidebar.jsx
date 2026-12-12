@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 import Logo from "../assets/images/Makhzan-erp.png";
-import "./Sidebar.css";
+import "../styles/Sidebar.css";
 
 function Sidebar({ user, handleLogout }) {
   return (

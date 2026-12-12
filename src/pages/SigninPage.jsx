@@ -12,7 +12,7 @@ import {
 
 import { signIn } from "../services/authService";
 import Logo from "../assets/images/Makhzan-erp.png";
-import "./SigninPage.css";
+import "../styles/SigninPage.css";
 
 function SignInForm({ setUser }) {
   const navigate = useNavigate();
