@@ -1,20 +1,26 @@
-import { useEffect, useState } from "react";
-import { Navigate, Route, Routes } from "react-router";
-import Navbar from "./components/Navbar";
-import Homepage from "./pages/Homepage";
-import SignInPage from "./pages/SigninPage";
-import Dashboard from "./pages/Dashboard";
-import { logout } from "./services/authService";
+import { useState } from 'react';
+import { Navigate, Route, Routes } from 'react-router';
+import Layout from './components/Layout';
+import SignInPage from './pages/SigninPage';
+import Dashboard from './pages/Dashboard';
+import { logout } from './services/authService';
 
 function App() {
-  function  getUserFromToken (){
-    const token = localStorage.getItem("token");
-
+  function getUserFromToken() {
+    const token = localStorage.getItem('token');
     if (!token) return null;
-
-    return JSON.parse(atob(token.split(".")[1]));
-  };
-
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      if (payload.exp * 1000 < Date.now()) {
+        localStorage.removeItem('token');
+        return null;
+      }
+      return payload;
+    } catch {
+      localStorage.removeItem('token');
+      return null;
+    }
+  }
 
   const [user, setUser] = useState(getUserFromToken());
 
@@ -23,18 +29,22 @@ function App() {
     setUser(null);
   }
 
-  return (
-    <div>
-      <Navbar user={user} handleLogout={handleLogout} />
+  if (!user) {
+    return (
       <Routes>
-        <Route path="/" element={<Homepage />} />
         <Route path="/sign-in" element={<SignInPage setUser={setUser} />} />
-        <Route
-          path="/dashboard"
-          element={user ? <Dashboard user={user} /> : <Navigate to="/sign-in" />}
-        />
+        <Route path="*" element={<Navigate to="/sign-in" />} />
       </Routes>
-    </div>
+    );
+  }
+
+  return (
+    <Layout user={user} handleLogout={handleLogout}>
+      <Routes>
+        <Route path="/dashboard" element={<Dashboard user={user} />} />
+        <Route path="*" element={<Navigate to="/dashboard" />} />
+      </Routes>
+    </Layout>
   );
 }
 
