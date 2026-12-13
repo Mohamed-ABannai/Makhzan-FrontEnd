@@ -14,7 +14,7 @@ export async function getCustomers() {
     const response = await api.get("/customers");
     return response.data;
   } catch (error) {
-    return "error to fetch Users";
+    return "error to fetch Customers";
   }
 }
 
