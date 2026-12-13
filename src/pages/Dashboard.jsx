@@ -1,10 +1,11 @@
+import AdminDashboard from './AdminDashboard';
 
-function Dashboard({ user }) {
-  return (
-    <div>
-        <h1>Welcome {user.username}</h1>
-    </div>
-  )
-}
+const Dashboard = ({ user }) => {
+  if (user?.role === 'admin') {
+    return <AdminDashboard user={user} />;
+  }
 
-export default Dashboard
+  return null;
+};
+
+export default Dashboard;
