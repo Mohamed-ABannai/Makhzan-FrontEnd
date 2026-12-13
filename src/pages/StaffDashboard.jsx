@@ -88,7 +88,7 @@ function StaffDashboard({ user }) {
     (item) => item.quantity <= (item.minStock || 10),
   );
 
-  const recentInvoices = invoices.slice(-5).reverse();
+  const recentInvoices = invoices.slice(0,5).reverse();
 
   return (
     <main className="staff-dashboard">
