@@ -7,6 +7,7 @@ import Dashboard from "./pages/Dashboard";
 import { logout } from "./services/authService";
 import Sidebar from "./components/Sidebar";
 import "./App.css";
+import CustomersPage from "./pages/CustomersPage";
 function App() {
   function getUserFromToken() {
     const token = localStorage.getItem("token");
@@ -59,6 +60,17 @@ function App() {
           <Route
             path="*"
             element={<Navigate to={user ? "/dashboard" : "/sign-in"} replace />}
+          />
+
+          <Route
+            path="/dashboard/customers"
+            element={
+              user ? (
+                <CustomersPage user={user} />
+              ) : (
+                <Navigate to="/sign-in" replace />
+              )
+            }
           />
         </Routes>
       </div>
