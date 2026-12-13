@@ -14,14 +14,44 @@
   margin: 0;
 }
 
-.staff-message,
-.staff-error {
+/* Loading & Error States */
+.staff-dashboard-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 65dvh;
   padding: 24px;
-  font-size: 14px;
+  gap: 14px;
+  text-align: center;
+  color: #4a2e7f;
 }
 
-.staff-error {
+.staff-dashboard-state h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #211a30;
+}
+
+.staff-dashboard-state p {
+  margin: 0;
+  font-size: 14px;
+  color: #81798e;
+}
+
+.staff-error-state > svg {
   color: #b91c1c;
+}
+
+.staff-loading-spinner {
+  animation: staffSpin 0.8s linear infinite;
+}
+
+@keyframes staffSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Header */

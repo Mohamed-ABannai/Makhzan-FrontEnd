@@ -8,6 +8,9 @@ import {
   Package,
   TriangleAlert,
   Users,
+  LoaderCircle,
+  AlertCircle,
+  RefreshCw,
 } from "lucide-react";
 
 import { getInventory } from "../services/inventoryService";
@@ -63,11 +66,31 @@ function StaffDashboard({ user }) {
   }, []);
 
   if (loading) {
-    return <p className="staff-message">Loading dashboard...</p>;
+    return (
+      <div className="staff-dashboard-state">
+        <LoaderCircle size={36} className="staff-loading-spinner" />
+        <h3>Loading dashboard</h3>
+        <p>Fetching your warehouse information...</p>
+      </div>
+    );
   }
 
   if (error) {
-    return <p className="staff-error">{error}</p>;
+    return (
+      <div className="staff-dashboard-state staff-error-state">
+        <AlertCircle size={38} />
+        <h3>Unable to load dashboard</h3>
+        <p>{error}</p>
+        <button
+          type="button"
+          className="staff-btn-primary"
+          onClick={getDashboardData}
+        >
+          <RefreshCw size={17} />
+          Try Again
+        </button>
+      </div>
+    );
   }
 
   const today = new Date().toDateString();
@@ -84,11 +107,15 @@ function StaffDashboard({ user }) {
     }
   }
 
-  const lowStockItems = inventory.filter(
-    (item) => item.quantity <= (item.minStock || 10),
-  );
+  const lowStockItems = inventory.filter((item) => {
+    let min = 10;
+    if (item.minStock !== undefined) {
+      min = item.minStock;
+    }
+    return item.quantity <= min;
+  });
 
-  const recentInvoices = invoices.slice(0,5).reverse();
+  const recentInvoices = invoices.slice(-5).reverse();
 
   return (
     <main className="staff-dashboard">
@@ -243,7 +270,10 @@ function StaffDashboard({ user }) {
         {lowStockItems.length > 0 ? (
           <div className="staff-alert-list">
             {lowStockItems.slice(0, 5).map((item) => {
-              const min = item.minStock || 10;
+              let min = 10;
+              if (item.minStock !== undefined) {
+                min = item.minStock;
+              }
               const isOut = item.quantity <= 0;
               let widthPercent = 0;
 
