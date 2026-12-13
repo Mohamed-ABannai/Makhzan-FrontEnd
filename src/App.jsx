@@ -6,6 +6,7 @@ import SignInPage from "./pages/SigninPage";
 import Dashboard from "./pages/Dashboard";
 import { logout } from "./services/authService";
 import Sidebar from "./components/Sidebar";
+import SuppliersPage from "./pages/SuppliersPage";
 import "./App.css";
 function App() {
   function getUserFromToken() {
@@ -59,6 +60,16 @@ function App() {
           <Route
             path="*"
             element={<Navigate to={user ? "/dashboard" : "/sign-in"} replace />}
+          />
+          <Route
+            path="/dashboard/suppliers"
+            element={
+              user ? (
+                <SuppliersPage user={user} />
+              ) : (
+                <Navigate to="/sign-in" replace />
+              )
+            }
           />
         </Routes>
       </div>
