@@ -6,6 +6,7 @@ import SignInPage from "./pages/SigninPage";
 import Dashboard from "./pages/Dashboard";
 import { logout } from "./services/authService";
 import Sidebar from "./components/Sidebar";
+import SuppliersPage from "./pages/SuppliersPage";
 import "./App.css";
 import CustomersPage from "./pages/CustomersPage";
 function App() {
@@ -67,6 +68,11 @@ function App() {
             element={
               user ? (
                 <CustomersPage user={user} />
+          <Route
+            path="/dashboard/suppliers"
+            element={
+              user ? (
+                <SuppliersPage user={user} />
               ) : (
                 <Navigate to="/sign-in" replace />
               )
