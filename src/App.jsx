@@ -6,7 +6,9 @@ import SignInPage from "./pages/SigninPage";
 import Dashboard from "./pages/Dashboard";
 import { logout } from "./services/authService";
 import Sidebar from "./components/Sidebar";
+import SuppliersPage from "./pages/SuppliersPage";
 import "./App.css";
+import CustomersPage from "./pages/CustomersPage";
 function App() {
   function getUserFromToken() {
     const token = localStorage.getItem("token");
@@ -50,6 +52,28 @@ function App() {
             element={
               user ? (
                 <Dashboard user={user} />
+              ) : (
+                <Navigate to="/sign-in" replace />
+              )
+            }
+          />
+
+          <Route
+            path="/dashboard/customers"
+            element={
+              user ? (
+                <CustomersPage user={user} />
+              ) : (
+                <Navigate to="/sign-in" replace />
+              )
+            }
+          />
+
+          <Route
+            path="/dashboard/suppliers"
+            element={
+              user ? (
+                <SuppliersPage user={user} />
               ) : (
                 <Navigate to="/sign-in" replace />
               )
