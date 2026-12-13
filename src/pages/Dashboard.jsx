@@ -1,11 +1,16 @@
-import AdminDashboard from './AdminDashboard';
+import AdminDashboard from "./AdminDashboard";
+import StaffDashboard from "./StaffDashboard";
 
-const Dashboard = ({ user }) => {
-  if (user?.role === 'admin') {
+function Dashboard({ user }) {
+  if (user?.role === "admin") {
     return <AdminDashboard user={user} />;
   }
 
+  if (user?.role === "staff") {
+    return <StaffDashboard user={user} />;
+  }
+
   return null;
-};
+}
 
 export default Dashboard;
