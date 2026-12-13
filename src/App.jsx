@@ -59,15 +59,16 @@ function App() {
           />
 
           <Route
-            path="*"
-            element={<Navigate to={user ? "/dashboard" : "/sign-in"} replace />}
-          />
-
-          <Route
             path="/dashboard/customers"
             element={
               user ? (
                 <CustomersPage user={user} />
+              ) : (
+                <Navigate to="/sign-in" replace />
+              )
+            }
+          />
+
           <Route
             path="/dashboard/suppliers"
             element={
@@ -77,6 +78,11 @@ function App() {
                 <Navigate to="/sign-in" replace />
               )
             }
+          />
+
+          <Route
+            path="*"
+            element={<Navigate to={user ? "/dashboard" : "/sign-in"} replace />}
           />
         </Routes>
       </div>
