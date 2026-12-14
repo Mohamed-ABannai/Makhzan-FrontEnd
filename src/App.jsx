@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router";
-import Navbar from "./components/Navbar";
-import Homepage from "./pages/Homepage";
 import SignInPage from "./pages/SigninPage";
 import Dashboard from "./pages/Dashboard";
 import { logout } from "./services/authService";
@@ -9,6 +7,8 @@ import Sidebar from "./components/Sidebar";
 import SuppliersPage from "./pages/SuppliersPage";
 import "./App.css";
 import CustomersPage from "./pages/CustomersPage";
+import CategoriesPage from "./pages/CategoriesPage";
+
 function App() {
   function getUserFromToken() {
     const token = localStorage.getItem("token");
@@ -80,10 +80,26 @@ function App() {
             }
           />
 
+          
+
           <Route
+            path="/dashboard/categories"
+            element={
+              user ? (
+                <CategoriesPage user={user} />
+              ) : (
+                <Navigate to="/sign-in" replace />
+              )
+            }
+          />
+
+
+             {/* last route to catch all other paths and redirect based on user authentication */}
+            <Route
             path="*"
             element={<Navigate to={user ? "/dashboard" : "/sign-in"} replace />}
           />
+
         </Routes>
       </div>
     </div>
