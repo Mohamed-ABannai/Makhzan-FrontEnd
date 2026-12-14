@@ -9,6 +9,8 @@ import Sidebar from "./components/Sidebar";
 import SuppliersPage from "./pages/SuppliersPage";
 import "./App.css";
 import CustomersPage from "./pages/CustomersPage";
+import CategoriesPage from "./pages/CategoriesPage";
+
 function App() {
   function getUserFromToken() {
     const token = localStorage.getItem("token");
@@ -84,6 +86,22 @@ function App() {
             path="*"
             element={<Navigate to={user ? "/dashboard" : "/sign-in"} replace />}
           />
+
+          <Route
+            path="/dashboard/categories"
+            element={
+              user ? (
+                <CategoriesPage user={user} />
+              ) : (
+                <Navigate to="/sign-in" replace />
+              )
+            }
+          />
+
+
+
+
+          
         </Routes>
       </div>
     </div>
