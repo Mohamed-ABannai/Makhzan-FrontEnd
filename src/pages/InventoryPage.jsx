@@ -801,8 +801,8 @@ function InventoryPage({ user }) {
                     <img
                       src={imagePreview}
                       alt="Product preview"
-                      onError={(event) => {
-                        event.currentTarget.style.display = "none";
+                      onError={() => {
+                        setImagePreview("");
                       }}
                     />
                     <span>Click to change product photo</span>
