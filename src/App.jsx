@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router";
-import Navbar from "./components/Navbar";
-import Homepage from "./pages/Homepage";
 import SignInPage from "./pages/SigninPage";
 import Dashboard from "./pages/Dashboard";
 import { logout } from "./services/authService";
@@ -82,10 +80,7 @@ function App() {
             }
           />
 
-          <Route
-            path="*"
-            element={<Navigate to={user ? "/dashboard" : "/sign-in"} replace />}
-          />
+          
 
           <Route
             path="/dashboard/categories"
@@ -99,9 +94,12 @@ function App() {
           />
 
 
+             {/* last route to catch all other paths and redirect based on user authentication */}
+            <Route
+            path="*"
+            element={<Navigate to={user ? "/dashboard" : "/sign-in"} replace />}
+          />
 
-
-          
         </Routes>
       </div>
     </div>
