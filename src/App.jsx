@@ -8,6 +8,9 @@ import SuppliersPage from "./pages/SuppliersPage";
 import "./App.css";
 import CustomersPage from "./pages/CustomersPage";
 import CategoriesPage from "./pages/CategoriesPage";
+import InventoryPage from "./pages/InventoryPage";
+
+
 
 function App() {
   function getUserFromToken() {
@@ -80,8 +83,6 @@ function App() {
             }
           />
 
-          
-
           <Route
             path="/dashboard/categories"
             element={
@@ -93,13 +94,25 @@ function App() {
             }
           />
 
+          <Route
+            path="/dashboard/inventory"
+            element={
+              user ? (
+                <InventoryPage user={user} />
+              ) : (
+                <Navigate to="/sign-in" replace />
+              )
+            }
+          />
 
-             {/* last route to catch all other paths and redirect based on user authentication */}
-            <Route
+
+          
+
+          {/* last route to catch all other paths and redirect based on user authentication */}
+          <Route
             path="*"
             element={<Navigate to={user ? "/dashboard" : "/sign-in"} replace />}
           />
-
         </Routes>
       </div>
     </div>
