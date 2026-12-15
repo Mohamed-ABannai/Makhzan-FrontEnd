@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Users,
   UserRound,
@@ -13,7 +13,7 @@ import {
   LoaderCircle,
   AlertCircle,
   ShieldCheck,
-  Upload,
+  ImagePlus,
 } from "lucide-react";
 
 import {
@@ -33,10 +33,11 @@ const initialForm = {
   password: "",
 };
 
-const getAvatarUrl = (avatar) => {
-  if (!avatar?.data?.data?.length) return "";
+function getAvatarUrl(avatar) {
+  const bytes = avatar?.data?.data;
 
-  const bytes = new Uint8Array(avatar.data.data);
+  if (!bytes?.length) return "";
+
   let binary = "";
 
   for (const byte of bytes) {
@@ -44,10 +45,43 @@ const getAvatarUrl = (avatar) => {
   }
 
   return `data:${avatar.contentType};base64,${btoa(binary)}`;
-};
+}
 
-const StaffPage = ({ user }) => {
+async function prepareAvatar(file) {
+  const image = await createImageBitmap(file);
+  const canvas = document.createElement("canvas");
+  const scale = Math.min(160 / image.width, 160 / image.height, 1);
+
+  canvas.width = Math.max(1, Math.round(image.width * scale));
+  canvas.height = Math.max(1, Math.round(image.height * scale));
+
+  const context = canvas.getContext("2d");
+
+  context.fillStyle = "#ffffff";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+  image.close();
+
+  let binary = atob(canvas.toDataURL("image/jpeg", 0.8).split(",")[1]);
+
+  if (binary.length > 20000) {
+    binary = atob(canvas.toDataURL("image/jpeg", 0.45).split(",")[1]);
+  }
+
+  if (binary.length > 20000) {
+    throw new Error("Please choose a smaller profile image.");
+  }
+
+  return {
+    type: "Buffer",
+    data: Array.from(binary, (byte) => byte.charCodeAt(0)),
+  };
+}
+
+function StaffPage({ user }) {
   const isAdmin = user?.role === "admin";
+  const fileInputRef = useRef(null);
 
   const [staff, setStaff] = useState([]);
   const [search, setSearch] = useState("");
@@ -61,7 +95,9 @@ const StaffPage = ({ user }) => {
   const [avatar, setAvatar] = useState(null);
   const [avatarPreview, setAvatarPreview] = useState("");
 
-  const fetchStaff = async () => {
+  const fetchStaff = useCallback(async () => {
+    if (!isAdmin) return;
+
     setLoading(true);
     setError("");
 
@@ -78,13 +114,24 @@ const StaffPage = ({ user }) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [isAdmin]);
 
   useEffect(() => {
-    if (isAdmin) {
-      fetchStaff();
+    fetchStaff();
+  }, [fetchStaff]);
+
+  useEffect(() => {
+    if (!avatar) {
+      setAvatarPreview("");
+      return;
     }
-  }, [isAdmin]);
+
+    const url = URL.createObjectURL(avatar);
+
+    setAvatarPreview(url);
+
+    return () => URL.revokeObjectURL(url);
+  }, [avatar]);
 
   const searchValue = search.trim().toLowerCase();
 
@@ -93,45 +140,43 @@ const StaffPage = ({ user }) => {
 
     return (
       fullName.toLowerCase().includes(searchValue) ||
-      String(member.username || "")
-        .toLowerCase()
-        .includes(searchValue) ||
-      String(member.email || "")
-        .toLowerCase()
-        .includes(searchValue)
+      (member.username || "").toLowerCase().includes(searchValue) ||
+      (member.email || "").toLowerCase().includes(searchValue)
     );
   });
 
-  const openModal = (type, member = null) => {
+  const preview = avatarPreview || getAvatarUrl(selectedStaff?.avatar);
+
+  function openModal(type, member = null) {
     setModal(type);
     setSelectedStaff(member);
     setFormError("");
     setAvatar(null);
     setAvatarPreview("");
 
-    if (member) {
-      setFormData({
-        username: member.username || "",
-        firstName: member.firstName || "",
-        lastName: member.lastName || "",
-        email: member.email || "",
-        password: "",
-      });
-    } else {
-      setFormData(initialForm);
-    }
-  };
+    setFormData(
+      member
+        ? {
+            username: member.username || "",
+            firstName: member.firstName || "",
+            lastName: member.lastName || "",
+            email: member.email || "",
+            password: "",
+          }
+        : initialForm,
+    );
+  }
 
-  const closeModal = () => {
+  function closeModal() {
     setModal("");
     setSelectedStaff(null);
     setFormData(initialForm);
     setAvatar(null);
     setAvatarPreview("");
     setFormError("");
-  };
+  }
 
-  const handleChange = (event) => {
+  function handleChange(event) {
     const { name, value } = event.target;
 
     setFormData({
@@ -140,36 +185,37 @@ const StaffPage = ({ user }) => {
     });
 
     setFormError("");
-  };
+  }
 
-  const handleAvatarChange = (event) => {
+  function handleAvatarChange(event) {
     const file = event.target.files[0];
+
+    event.target.value = "";
 
     if (!file) return;
 
-    if (!file.type.startsWith("image/")) {
-      setFormError("Please select a valid image.");
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setFormError("Please choose a JPG, PNG or WEBP image.");
       return;
     }
 
     setAvatar(file);
     setFormError("");
+  }
 
-    const reader = new FileReader();
-
-    reader.onload = () => {
-      setAvatarPreview(reader.result);
-    };
-
-    reader.readAsDataURL(file);
-  };
-
-  const handleSubmit = async (event) => {
+  async function handleSubmit(event) {
     event.preventDefault();
 
     if (!isAdmin || saving) return;
 
-    if (!formData.username.trim() || !formData.email.trim()) {
+    const details = {
+      username: formData.username.trim(),
+      firstName: formData.firstName.trim(),
+      lastName: formData.lastName.trim(),
+      email: formData.email.trim(),
+    };
+
+    if (!details.username || !details.email) {
       setFormError("Username and email are required.");
       return;
     }
@@ -186,21 +232,19 @@ const StaffPage = ({ user }) => {
       let result;
 
       if (modal === "edit") {
-        const updatedData = {
-          username: formData.username.trim(),
-          firstName: formData.firstName.trim(),
-          lastName: formData.lastName.trim(),
-          email: formData.email.trim(),
-        };
+        if (avatar) {
+          details["avatar.data"] = await prepareAvatar(avatar);
+          details["avatar.contentType"] = "image/jpeg";
+        }
 
-        result = await updateUser(selectedStaff._id, updatedData);
+        result = await updateUser(selectedStaff._id, details);
       } else {
         const newStaff = new FormData();
 
-        newStaff.append("username", formData.username.trim());
-        newStaff.append("firstName", formData.firstName.trim());
-        newStaff.append("lastName", formData.lastName.trim());
-        newStaff.append("email", formData.email.trim());
+        for (const [name, value] of Object.entries(details)) {
+          newStaff.append(name, value);
+        }
+
         newStaff.append("password", formData.password);
 
         if (avatar) {
@@ -221,9 +265,9 @@ const StaffPage = ({ user }) => {
     } finally {
       setSaving(false);
     }
-  };
+  }
 
-  const handleDelete = async () => {
+  async function handleDelete() {
     if (!isAdmin || !selectedStaff || saving) return;
 
     setSaving(true);
@@ -243,11 +287,12 @@ const StaffPage = ({ user }) => {
     } finally {
       setSaving(false);
     }
-  };
-
-  if (!isAdmin) {
-    return null;
   }
+
+  if (!isAdmin) return null;
+
+  const isEditing = modal === "edit";
+  const isDeleting = modal === "delete";
 
   return (
     <main className="staff-page">
@@ -258,6 +303,7 @@ const StaffPage = ({ user }) => {
         </div>
 
         <button
+          type="button"
           className="staff-primary-button"
           onClick={() => openModal("add")}
         >
@@ -298,17 +344,21 @@ const StaffPage = ({ user }) => {
               />
 
               {search && (
-                <button onClick={() => setSearch("")} aria-label="Clear search">
+                <button
+                  type="button"
+                  onClick={() => setSearch("")}
+                  aria-label="Clear search"
+                >
                   <X size={16} />
                 </button>
               )}
             </div>
 
             <button
+              type="button"
               className="staff-refresh-button"
               onClick={fetchStaff}
               disabled={loading}
-              title="Refresh staff"
               aria-label="Refresh staff"
             >
               <RefreshCw size={18} />
@@ -327,7 +377,11 @@ const StaffPage = ({ user }) => {
             <h3>Unable to load staff</h3>
             <p>{error}</p>
 
-            <button className="staff-primary-button" onClick={fetchStaff}>
+            <button
+              type="button"
+              className="staff-primary-button"
+              onClick={fetchStaff}
+            >
               Try Again
             </button>
           </div>
@@ -347,6 +401,7 @@ const StaffPage = ({ user }) => {
 
             {search ? (
               <button
+                type="button"
                 className="staff-secondary-button"
                 onClick={() => setSearch("")}
               >
@@ -354,6 +409,7 @@ const StaffPage = ({ user }) => {
               </button>
             ) : (
               <button
+                type="button"
                 className="staff-primary-button"
                 onClick={() => openModal("add")}
               >
@@ -379,6 +435,10 @@ const StaffPage = ({ user }) => {
                 {filteredStaff.map((member) => {
                   const avatarUrl = getAvatarUrl(member.avatar);
 
+                  const fullName = `${member.firstName || ""} ${
+                    member.lastName || ""
+                  }`.trim();
+
                   return (
                     <tr key={member._id}>
                       <td>
@@ -391,11 +451,7 @@ const StaffPage = ({ user }) => {
                             )}
                           </div>
 
-                          <span>
-                            {`${member.firstName || ""} ${
-                              member.lastName || ""
-                            }`.trim() || member.username}
-                          </span>
+                          <span>{fullName || member.username}</span>
                         </div>
                       </td>
 
@@ -418,18 +474,18 @@ const StaffPage = ({ user }) => {
                       <td>
                         <div className="staff-actions">
                           <button
+                            type="button"
                             className="staff-edit-button"
                             onClick={() => openModal("edit", member)}
-                            title="Edit staff"
                             aria-label={`Edit ${member.username}`}
                           >
                             <Pencil size={17} />
                           </button>
 
                           <button
+                            type="button"
                             className="staff-delete-button"
                             onClick={() => openModal("delete", member)}
-                            title="Delete staff"
                             aria-label={`Delete ${member.username}`}
                           >
                             <Trash2 size={17} />
@@ -458,20 +514,16 @@ const StaffPage = ({ user }) => {
         >
           <section
             className="staff-modal"
-            onClick={(event) => event.stopPropagation()}
             role="dialog"
             aria-modal="true"
             aria-labelledby="staff-modal-title"
+            onClick={(event) => event.stopPropagation()}
           >
             <div className="staff-modal-header">
-              <div
-                className={`staff-modal-icon ${
-                  modal === "delete" ? "danger" : ""
-                }`}
-              >
-                {modal === "delete" ? (
+              <div className={`staff-modal-icon ${isDeleting ? "danger" : ""}`}>
+                {isDeleting ? (
                   <Trash2 size={24} />
-                ) : modal === "edit" ? (
+                ) : isEditing ? (
                   <Pencil size={24} />
                 ) : (
                   <UserRoundPlus size={24} />
@@ -479,6 +531,7 @@ const StaffPage = ({ user }) => {
               </div>
 
               <button
+                type="button"
                 className="staff-close-button"
                 onClick={closeModal}
                 disabled={saving}
@@ -490,17 +543,17 @@ const StaffPage = ({ user }) => {
 
             <div className="staff-modal-title">
               <h2 id="staff-modal-title">
-                {modal === "delete"
+                {isDeleting
                   ? "Delete Staff Member?"
-                  : modal === "edit"
+                  : isEditing
                     ? "Edit Staff"
                     : "Add Staff"}
               </h2>
 
               <p>
-                {modal === "delete"
+                {isDeleting
                   ? "This action cannot be undone."
-                  : modal === "edit"
+                  : isEditing
                     ? "Update the staff member's information."
                     : "Create a new staff account."}
               </p>
@@ -513,7 +566,7 @@ const StaffPage = ({ user }) => {
               </div>
             )}
 
-            {modal === "delete" ? (
+            {isDeleting ? (
               <>
                 <p className="staff-delete-message">
                   Are you sure you want to delete{" "}
@@ -528,6 +581,7 @@ const StaffPage = ({ user }) => {
 
                 <div className="staff-modal-footer">
                   <button
+                    type="button"
                     className="staff-secondary-button"
                     onClick={closeModal}
                     disabled={saving}
@@ -536,6 +590,7 @@ const StaffPage = ({ user }) => {
                   </button>
 
                   <button
+                    type="button"
                     className="staff-danger-button"
                     onClick={handleDelete}
                     disabled={saving}
@@ -546,57 +601,36 @@ const StaffPage = ({ user }) => {
               </>
             ) : (
               <form className="staff-form" onSubmit={handleSubmit}>
-                {modal === "add" && (
-                  <div className="staff-upload">
-                    <div className="staff-upload-icon">
-                      {avatarPreview ? (
-                        <img src={avatarPreview} alt="Avatar preview" />
-                      ) : (
-                        <UserRound size={30} />
-                      )}
-                    </div>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  className="staff-hidden-input"
+                  onChange={handleAvatarChange}
+                  disabled={saving}
+                />
 
-                    <div className="staff-upload-info">
-                      <label
-                        htmlFor="staff-avatar"
-                        className="staff-upload-button"
-                      >
-                        <Upload size={15} />
-                        {avatar ? "Change Avatar" : "Upload Avatar"}
-                      </label>
+                <button
+                  type="button"
+                  className="staff-upload-box"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={saving}
+                >
+                  {preview ? (
+                    <>
+                      <img src={preview} alt="Staff avatar preview" />
 
-                      <input
-                        id="staff-avatar"
-                        type="file"
-                        accept="image/*"
-                        onChange={handleAvatarChange}
-                        disabled={saving}
-                      />
+                      <span>Click to change profile photo</span>
+                    </>
+                  ) : (
+                    <>
+                      <ImagePlus size={24} className="staff-upload-icon" />
 
-                      <p>{avatar ? avatar.name : "Profile image (optional)"}</p>
-                    </div>
-                  </div>
-                )}
-
-                {modal === "edit" && (
-                  <div className="staff-upload">
-                    <div className="staff-upload-icon">
-                      {getAvatarUrl(selectedStaff.avatar) ? (
-                        <img
-                          src={getAvatarUrl(selectedStaff.avatar)}
-                          alt={selectedStaff.username}
-                        />
-                      ) : (
-                        <UserRound size={30} />
-                      )}
-                    </div>
-
-                    <div className="staff-upload-info">
-                      <strong>{selectedStaff.username}</strong>
-                      <p>Current profile image</p>
-                    </div>
-                  </div>
-                )}
+                      <strong>Click to upload profile image</strong>
+                      <span>Choose a profile photo (optional)</span>
+                    </>
+                  )}
+                </button>
 
                 <div className="staff-form-row">
                   <div className="staff-form-group">
@@ -608,6 +642,7 @@ const StaffPage = ({ user }) => {
                       value={formData.firstName}
                       onChange={handleChange}
                       placeholder="First name"
+                      disabled={saving}
                     />
                   </div>
 
@@ -620,6 +655,7 @@ const StaffPage = ({ user }) => {
                       value={formData.lastName}
                       onChange={handleChange}
                       placeholder="Last name"
+                      disabled={saving}
                     />
                   </div>
                 </div>
@@ -636,6 +672,7 @@ const StaffPage = ({ user }) => {
                     onChange={handleChange}
                     placeholder="Enter username"
                     required
+                    disabled={saving}
                   />
                 </div>
 
@@ -652,10 +689,11 @@ const StaffPage = ({ user }) => {
                     onChange={handleChange}
                     placeholder="Enter email address"
                     required
+                    disabled={saving}
                   />
                 </div>
 
-                {modal === "add" && (
+                {!isEditing && (
                   <div className="staff-form-group">
                     <label htmlFor="staff-password">
                       Password <span>*</span>
@@ -671,6 +709,7 @@ const StaffPage = ({ user }) => {
                       minLength={8}
                       autoComplete="new-password"
                       required
+                      disabled={saving}
                     />
 
                     <small>Minimum 8 characters.</small>
@@ -703,7 +742,7 @@ const StaffPage = ({ user }) => {
                   >
                     {saving
                       ? "Saving..."
-                      : modal === "edit"
+                      : isEditing
                         ? "Save Changes"
                         : "Add Staff"}
                   </button>
@@ -715,6 +754,6 @@ const StaffPage = ({ user }) => {
       )}
     </main>
   );
-};
+}
 
 export default StaffPage;
