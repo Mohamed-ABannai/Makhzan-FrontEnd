@@ -81,6 +81,7 @@ function StaffDashboard({ user }) {
         <AlertCircle size={38} />
         <h3>Unable to load dashboard</h3>
         <p>{error}</p>
+
         <button
           type="button"
           className="staff-btn-primary"
@@ -94,6 +95,7 @@ function StaffDashboard({ user }) {
   }
 
   const today = new Date().toDateString();
+
   const formattedDate = new Date().toLocaleDateString("en-GB", {
     day: "numeric",
     month: "short",
@@ -101,6 +103,7 @@ function StaffDashboard({ user }) {
   });
 
   let todayInvoicesCount = 0;
+
   for (const invoice of invoices) {
     if (new Date(invoice.createdAt).toDateString() === today) {
       todayInvoicesCount++;
@@ -109,17 +112,25 @@ function StaffDashboard({ user }) {
 
   const lowStockItems = inventory.filter((item) => {
     let min = 10;
+
     if (item.minStock !== undefined) {
       min = item.minStock;
     }
+
     return item.quantity <= min;
   });
 
-  const recentInvoices = invoices.slice(-5).reverse();
+  const recentInvoices = [...invoices]
+    .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt))
+    .map((invoice, index) => ({
+      ...invoice,
+      invoiceNumber: index + 1,
+    }))
+    .reverse()
+    .slice(0, 5);
 
   return (
     <main className="staff-dashboard">
-      {/* Header */}
       <div className="staff-header">
         <div>
           <h1>Overview</h1>
@@ -132,9 +143,9 @@ function StaffDashboard({ user }) {
         </div>
       </div>
 
-      {/* Welcome Banner */}
       <section className="staff-banner">
         <h2>Welcome back, {user?.username || "Staff"}!</h2>
+
         <p>Here&apos;s what&apos;s happening in your warehouse today.</p>
 
         <div className="staff-banner-actions">
@@ -158,53 +169,60 @@ function StaffDashboard({ user }) {
         </div>
       </section>
 
-      {/* 2x2 Stat Cards */}
       <section className="staff-stats-grid">
         <div className="staff-stat-card">
           <div className="staff-stat-top">
             <span>Today&apos;s Invoices</span>
+
             <div className="staff-stat-icon purple">
               <ReceiptText size={19} />
             </div>
           </div>
+
           <h3>{todayInvoicesCount}</h3>
         </div>
 
         <div className="staff-stat-card">
           <div className="staff-stat-top">
             <span>Total Products</span>
+
             <div className="staff-stat-icon blue">
               <Package size={19} />
             </div>
           </div>
+
           <h3>{inventory.length}</h3>
         </div>
 
         <div className="staff-stat-card">
           <div className="staff-stat-top">
             <span>Low Stock</span>
+
             <div className="staff-stat-icon warning">
               <TriangleAlert size={19} />
             </div>
           </div>
+
           <h3>{lowStockItems.length}</h3>
         </div>
 
         <div className="staff-stat-card">
           <div className="staff-stat-top">
             <span>Total Customers</span>
+
             <div className="staff-stat-icon green">
               <Users size={19} />
             </div>
           </div>
+
           <h3>{customers.length}</h3>
         </div>
       </section>
 
-      {/* Recent Invoices */}
       <section className="staff-card">
         <div className="staff-card-header">
           <h3>Recent Invoices</h3>
+
           <button
             type="button"
             className="staff-link-btn"
@@ -225,6 +243,7 @@ function StaffDashboard({ user }) {
                     <th>Amount</th>
                   </tr>
                 </thead>
+
                 <tbody>
                   {recentInvoices.map((invoice) => (
                     <tr
@@ -234,11 +253,13 @@ function StaffDashboard({ user }) {
                       }
                     >
                       <td className="staff-invoice-id">
-                        #INV-{invoice._id.slice(-4).toUpperCase()}
+                        #INV-{String(invoice.invoiceNumber).padStart(4, "0")}
                       </td>
+
                       <td>
                         {invoice.customer?.shopName || "Unknown Customer"}
                       </td>
+
                       <td className="staff-invoice-amount">
                         {Number(invoice.totalAmount || 0).toFixed(3)}
                       </td>
@@ -247,6 +268,7 @@ function StaffDashboard({ user }) {
                 </tbody>
               </table>
             </div>
+
             <p className="staff-table-note">Amounts in BHD</p>
           </>
         ) : (
@@ -254,10 +276,10 @@ function StaffDashboard({ user }) {
         )}
       </section>
 
-      {/* Low Stock Alert */}
       <section className="staff-card">
         <div className="staff-card-header">
           <h3>Low Stock Alert</h3>
+
           <button
             type="button"
             className="staff-link-btn"
@@ -271,9 +293,11 @@ function StaffDashboard({ user }) {
           <div className="staff-alert-list">
             {lowStockItems.slice(0, 5).map((item) => {
               let min = 10;
+
               if (item.minStock !== undefined) {
                 min = item.minStock;
               }
+
               const isOut = item.quantity <= 0;
               let widthPercent = 0;
 
@@ -290,6 +314,7 @@ function StaffDashboard({ user }) {
                   <div className="staff-alert-body">
                     <div className="staff-alert-top">
                       <h4>{item.name}</h4>
+
                       <span
                         className={isOut ? "staff-out-text" : "staff-left-text"}
                       >

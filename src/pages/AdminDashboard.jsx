@@ -331,7 +331,12 @@ function AdminDashboard({ user }) {
   ];
 
   const recentInvoices = [...invoices]
-    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+    .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt))
+    .map((invoice, index) => ({
+      ...invoice,
+      invoiceNumber: index + 1,
+    }))
+    .reverse()
     .slice(0, 5);
 
   const stockAlerts = inventory
@@ -736,7 +741,7 @@ function AdminDashboard({ user }) {
                             navigate(`/dashboard/invoices/${invoice._id}`)
                           }
                         >
-                          #{invoice._id.slice(-6).toUpperCase()}
+                          #INV-{String(invoice.invoiceNumber).padStart(4, "0")}
                         </button>
                       </td>
 
