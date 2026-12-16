@@ -10,6 +10,7 @@ import CustomersPage from "./pages/CustomersPage";
 import CategoriesPage from "./pages/CategoriesPage";
 import InventoryPage from "./pages/InventoryPage";
 import StaffPage from "./pages/StaffPage";
+import InvoicesPage from "./pages/InvoicesPage";
 
 function App() {
   function getUserFromToken() {
@@ -115,7 +116,17 @@ function App() {
             }
           />
 
-       
+          <Route
+            path="/dashboard/invoices"
+            element={
+              user ? (
+                <InvoicesPage user={user} />
+              ) : (
+                <Navigate to="/sign-in" replace />
+              )
+            }
+          />
+
           <Route
             path="*"
             element={<Navigate to={user ? "/dashboard" : "/sign-in"} replace />}
