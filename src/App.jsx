@@ -12,6 +12,7 @@ import InventoryPage from "./pages/InventoryPage";
 import StaffPage from "./pages/StaffPage";
 import InvoicesPage from "./pages/InvoicesPage";
 import CreateInvoicePage from "./pages/CreateInvoicePage";
+import InvoiceDetailsPage from "./pages/InvoiceDetailsPage";
 
 function App() {
   function getUserFromToken() {
@@ -133,6 +134,17 @@ function App() {
             element={
               user ? (
                 <CreateInvoicePage user={user} />
+              ) : (
+                <Navigate to="/sign-in" replace />
+              )
+            }
+          />
+
+          <Route
+            path="/dashboard/invoices/:id"
+            element={
+              user ? (
+                <InvoiceDetailsPage user={user} />
               ) : (
                 <Navigate to="/sign-in" replace />
               )
