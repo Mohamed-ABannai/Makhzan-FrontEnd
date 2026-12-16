@@ -185,9 +185,8 @@ function CreateInvoicePage() {
       const payload = {
         customer: selectedCustomerId,
         items: cart.map((item) => ({
-          product: item.product._id,
+          inventory: item.product._id,
           quantity: item.quantity,
-          price: Number(item.product.sellPrice || 0),
         })),
       };
 
