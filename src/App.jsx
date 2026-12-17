@@ -13,7 +13,7 @@ import StaffPage from "./pages/StaffPage";
 import InvoicesPage from "./pages/InvoicesPage";
 import CreateInvoicePage from "./pages/CreateInvoicePage";
 import InvoiceDetailsPage from "./pages/InvoiceDetailsPage";
-
+import "./styles/DarkMode.css";
 function App() {
   function getUserFromToken() {
     const token = localStorage.getItem("token");
@@ -29,6 +29,11 @@ function App() {
     logout();
     setUser(null);
   }
+
+  useEffect(() => {
+  const savedTheme = localStorage.getItem("theme") || "light";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+}, []);
 
   return (
     <div className={user ? "dashboard-layout" : "auth-layout"}>

@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { NavLink } from "react-router";
 import {
   LayoutDashboard,
@@ -8,12 +9,23 @@ import {
   Truck,
   ShieldCheck,
   LogOut,
+  ChevronDown,
+  Sun,
+  Moon,
 } from "lucide-react";
 
 import Logo from "../assets/images/Makhzan-erp.png";
 import "../styles/Sidebar.css";
 
 function Sidebar({ user, handleLogout }) {
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
   return (
     <aside className="sidebar">
       <NavLink to="/dashboard" className="sidebar-brand">
@@ -71,26 +83,78 @@ function Sidebar({ user, handleLogout }) {
       </nav>
 
       <div className="sidebar-footer">
-        <div className="sidebar-avatar">
-          {user?.username?.charAt(0).toUpperCase()}
+        <div className="sidebar-profile-container">
+          <button
+            type="button"
+            className="sidebar-profile-trigger"
+            onClick={() => setProfileOpen(!profileOpen)}
+            aria-expanded={profileOpen}
+          >
+            <div className="sidebar-avatar">
+              {user?.username?.charAt(0).toUpperCase()}
+            </div>
+
+            <div className="sidebar-user">
+              <span className="sidebar-username">{user?.username}</span>
+
+              <span className="sidebar-role">
+                {user?.role === "admin" ? "Administrator" : "Staff"}
+              </span>
+            </div>
+
+            <ChevronDown
+              size={17}
+              className={`sidebar-profile-chevron ${
+                profileOpen ? "expanded" : ""
+              }`}
+            />
+          </button>
+
+          {profileOpen && (
+            <div className="sidebar-profile-settings">
+              <div className="sidebar-appearance">
+                <span>Appearance</span>
+
+                <div className="sidebar-theme-selector">
+                  <button
+                    type="button"
+                    className={`sidebar-theme-option ${
+                      theme === "light" ? "selected" : ""
+                    }`}
+                    onClick={() => setTheme("light")}
+                    title="Light mode"
+                    aria-label="Light mode"
+                    aria-pressed={theme === "light"}
+                  >
+                    <Sun size={17} />
+                  </button>
+
+                  <button
+                    type="button"
+                    className={`sidebar-theme-option ${
+                      theme === "dark" ? "selected" : ""
+                    }`}
+                    onClick={() => setTheme("dark")}
+                    title="Dark mode"
+                    aria-label="Dark mode"
+                    aria-pressed={theme === "dark"}
+                  >
+                    <Moon size={17} />
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                className="sidebar-profile-logout"
+                onClick={handleLogout}
+              >
+                <LogOut size={18} />
+                <span>Sign out</span>
+              </button>
+            </div>
+          )}
         </div>
-
-        <div className="sidebar-user">
-          <span className="sidebar-username">{user?.username}</span>
-
-          <span className="sidebar-role">
-            {user?.role === "admin" ? "Administrator" : "Staff"}
-          </span>
-        </div>
-
-        <button
-          className="sidebar-logout"
-          onClick={handleLogout}
-          title="Sign out"
-          aria-label="Sign out"
-        >
-          <LogOut size={19} />
-        </button>
       </div>
     </aside>
   );

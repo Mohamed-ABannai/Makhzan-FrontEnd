@@ -93,3 +93,76 @@ textarea {
 .dashboard-content::-webkit-scrollbar-track {
   background: transparent;
 }
+
+
+:root {
+  color-scheme: light;
+
+  --theme-background: #f8f9fc;
+  --theme-surface: #ffffff;
+  --theme-primary: #4a2e7f;
+  --theme-accent: #eee8f7;
+  --theme-text: #211a30;
+  --theme-secondary: #81798e;
+  --theme-border: #e5e7eb;
+  --theme-hover: #f3f1f6;
+  --theme-input: #ffffff;
+  --theme-table-header: #f8f9fc;
+
+  --theme-button: #4a2e7f;
+  --theme-button-hover: #3e246e;
+
+  --theme-success: #15803d;
+  --theme-success-bg: #f0fdf4;
+
+  --theme-warning: #b45309;
+  --theme-warning-bg: #fff7ed;
+
+  --theme-danger: #b91c1c;
+  --theme-danger-bg: #fef2f2;
+
+  --theme-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --theme-background: #13111c;
+  --theme-surface: #1e1b2e;
+  --theme-primary: #b49af5;
+  --theme-accent: #302642;
+  --theme-text: #f5f3ff;
+  --theme-secondary: #a9a2b8;
+  --theme-border: #353047;
+  --theme-hover: #292438;
+  --theme-input: #252136;
+  --theme-table-header: #252136;
+
+  --theme-button: #6948a8;
+  --theme-button-hover: #7958b8;
+
+  --theme-success: #86efac;
+  --theme-success-bg: #163326;
+
+  --theme-warning: #fcd34d;
+  --theme-warning-bg: #382b18;
+
+  --theme-danger: #fca5a5;
+  --theme-danger-bg: #3b2029;
+
+  --theme-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+body {
+  background: var(--theme-background);
+  color: var(--theme-text);
+}
+
+.dashboard-layout,
+.dashboard-content {
+  background: var(--theme-background);
+  color: var(--theme-text);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}

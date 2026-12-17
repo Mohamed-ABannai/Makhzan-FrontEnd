@@ -1,0 +1,1089 @@
+[data-theme="dark"] {
+  scrollbar-color: var(--theme-border) var(--theme-background);
+}
+
+[data-theme="dark"] ::selection {
+  background: var(--theme-button);
+  color: var(--theme-text);
+}
+
+[data-theme="dark"] body,
+[data-theme="dark"] .dashboard-layout,
+[data-theme="dark"] .dashboard-content,
+[data-theme="dark"] .auth-layout,
+[data-theme="dark"] .auth-content,
+[data-theme="dark"]
+  :is(
+    .admin-dashboard,
+    .staff-dashboard,
+    .staff-page,
+    .customers-page,
+    .suppliers-page,
+    .categories-page,
+    .inventory-page,
+    .invoices-page,
+    .create-inv-page,
+    .inv-details-page,
+    .signin-page
+  ) {
+  background-color: var(--theme-background);
+  color: var(--theme-text);
+}
+
+[data-theme="dark"]
+  :is(
+    .admin-dashboard,
+    .staff-dashboard,
+    .staff-page,
+    .customers-page,
+    .suppliers-page,
+    .categories-page,
+    .inventory-page,
+    .invoices-page,
+    .create-inv-page,
+    .inv-details-page,
+    .signin-page
+  )
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    strong,
+    td,
+    .customer-name,
+    .supplier-name,
+    .staff-name,
+    .invoices-id-text,
+    .invoices-amount-cell,
+    .inventory-product-name,
+    .create-inv-product-name,
+    .inv-item-amount,
+    .inv-total-row strong,
+    .inv-grand-total strong,
+    .admin-stat-value h2,
+    .admin-chart-total h2,
+    .staff-stat-card h3
+  ) {
+  color: var(--theme-text);
+}
+
+[data-theme="dark"]
+  :is(
+    .admin-dashboard,
+    .staff-dashboard,
+    .staff-page,
+    .customers-page,
+    .suppliers-page,
+    .categories-page,
+    .inventory-page,
+    .invoices-page,
+    .create-inv-page,
+    .inv-details-page,
+    .signin-page
+  )
+  :is(
+    p,
+    .categories-breadcrumb,
+    .categories-subtitle,
+    .categories-muted,
+    .categories-description,
+    .categories-footer-count,
+    .create-inv-breadcrumb,
+    .create-inv-subtitle,
+    .create-inv-product-sku,
+    .create-inv-item-sku,
+    .customers-contact,
+    .customers-table-footer,
+    .supplier-contact,
+    .suppliers-table-footer,
+    .inventory-breadcrumb,
+    .inventory-subtitle,
+    .inventory-muted-cell,
+    .inventory-product-sku,
+    .inventory-footer,
+    .invoices-breadcrumb,
+    .invoices-subtitle,
+    .invoices-muted-cell,
+    .invoices-footer,
+    .inv-details-breadcrumb,
+    .inv-details-subtitle,
+    .inv-receipt-date,
+    .inv-section-kicker,
+    .inv-customer-meta,
+    .inv-meta-item span,
+    .inv-currency-note,
+    .inv-receipt-footer p,
+    .staff-contact,
+    .staff-table-footer,
+    .staff-form-group small,
+    .staff-upload-box span,
+    .staff-breadcrumb,
+    .staff-date,
+    .staff-table-note,
+    .admin-dashboard-date,
+    .admin-card-header p,
+    .admin-management-info > span,
+    .admin-stat-card > p,
+    .admin-stock-info p,
+    .admin-empty-state p,
+    .admin-dashboard-footer,
+    .signin-help,
+    .signin-field label
+  ) {
+  color: var(--theme-secondary);
+}
+
+[data-theme="dark"] .sidebar {
+  background-color: var(--theme-surface);
+  border-right: 1px solid var(--theme-border);
+}
+
+[data-theme="dark"]
+  :is(
+    .categories-summary-card,
+    .categories-card,
+    .categories-modal,
+    .create-inv-card,
+    .create-inv-modal,
+    .customers-stat-card,
+    .customers-table-card,
+    .customers-modal,
+    .inventory-stat-card,
+    .inventory-card,
+    .inventory-modal,
+    .invoices-stat-card,
+    .invoices-card,
+    .inv-receipt-card,
+    .staff-page .staff-stat-card,
+    .staff-page .staff-table-card,
+    .staff-page .staff-modal,
+    .staff-dashboard .staff-card,
+    .staff-dashboard .staff-stat-card,
+    .admin-stat-card,
+    .admin-management-card,
+    .admin-card,
+    .admin-sales-card,
+    .admin-inventory-card,
+    .admin-stock-card,
+    .admin-recent-invoices,
+    .admin-welcome-banner,
+    .suppliers-stat-card,
+    .suppliers-table-card,
+    .suppliers-modal,
+    .signin-form-panel
+  ) {
+  background-color: var(--theme-surface);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+  box-shadow: var(--theme-shadow);
+}
+
+[data-theme="dark"]
+  :is(
+    .categories-table,
+    .create-inv-table,
+    .customers-table,
+    .inventory-table,
+    .invoices-table,
+    .inv-items-table,
+    .staff-page .staff-table,
+    .staff-dashboard .staff-table,
+    .admin-invoices-table
+  ) {
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+
+[data-theme="dark"]
+  :is(
+    .categories-table,
+    .create-inv-table,
+    .customers-table,
+    .inventory-table,
+    .invoices-table,
+    .inv-items-table,
+    .staff-page .staff-table,
+    .staff-dashboard .staff-table,
+    .admin-invoices-table
+  )
+  th {
+  background-color: var(--theme-table-header);
+  color: var(--theme-secondary);
+  border-color: var(--theme-border);
+}
+
+[data-theme="dark"]
+  :is(
+    .categories-table,
+    .create-inv-table,
+    .customers-table,
+    .inventory-table,
+    .invoices-table,
+    .inv-items-table,
+    .staff-page .staff-table,
+    .staff-dashboard .staff-table,
+    .admin-invoices-table
+  )
+  td {
+  color: var(--theme-text);
+  background-color: transparent;
+  border-color: var(--theme-border);
+}
+
+[data-theme="dark"]
+  :is(
+    .categories-table,
+    .create-inv-table,
+    .customers-table,
+    .inventory-table,
+    .invoices-table,
+    .inv-items-table,
+    .staff-page .staff-table,
+    .staff-dashboard .staff-table,
+    .admin-invoices-table
+  )
+  tbody
+  tr:hover {
+  background-color: var(--theme-hover);
+}
+
+[data-theme="dark"]
+  :is(
+    input,
+    select,
+    textarea,
+    .categories-search-box,
+    .create-inv-search-box,
+    .customers-search,
+    .inventory-search-box,
+    .inventory-select,
+    .invoices-search-box,
+    .invoices-select,
+    .create-inv-select,
+    .create-inv-qty-input,
+    .signin-input-wrapper
+  ) {
+  background-color: var(--theme-input);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+
+[data-theme="dark"] :is(input, select, textarea)::placeholder,
+[data-theme="dark"]
+  :is(
+    .categories-search-box,
+    .create-inv-search-box,
+    .customers-search,
+    .inventory-search-box,
+    .invoices-search-box,
+    .signin-input-wrapper
+  )
+  input::placeholder {
+  color: var(--theme-secondary);
+  opacity: 1;
+}
+
+[data-theme="dark"] select option {
+  background-color: var(--theme-input);
+  color: var(--theme-text);
+}
+
+[data-theme="dark"]
+  :is(input, select, textarea, button, a, [role="button"]):focus-visible {
+  outline: 2px solid var(--theme-primary);
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] :is(input, select, textarea):focus,
+[data-theme="dark"]
+  :is(
+    .categories-search-box,
+    .create-inv-search-box,
+    .customers-search,
+    .inventory-search-box,
+    .invoices-search-box,
+    .signin-input-wrapper
+  ):focus-within {
+  border-color: var(--theme-primary);
+}
+
+[data-theme="dark"] :is(button, input, select, textarea):disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+[data-theme="dark"]
+  :is(
+    .categories-btn-secondary,
+    .customers-secondary-button,
+    .inventory-btn-secondary,
+    .create-inv-btn-secondary,
+    .invoices-page-arrow,
+    .invoices-page-number,
+    .inv-details-btn-secondary,
+    .staff-page .staff-secondary-button,
+    .staff-btn-secondary,
+    .suppliers-secondary-button,
+    .admin-period-select,
+    .admin-view-button,
+    .admin-empty-button,
+    .admin-quick-action,
+    .categories-icon-btn.edit,
+    .inventory-icon-btn.edit,
+    .supplier-edit-button,
+    .customers-edit-button
+  ) {
+  background-color: var(--theme-accent);
+  color: var(--theme-primary);
+  border-color: var(--theme-border);
+}
+
+[data-theme="dark"]
+  :is(
+    .categories-btn-secondary,
+    .customers-secondary-button,
+    .inventory-btn-secondary,
+    .create-inv-btn-secondary,
+    .invoices-page-arrow,
+    .invoices-page-number,
+    .inv-details-btn-secondary,
+    .staff-page .staff-secondary-button,
+    .staff-btn-secondary,
+    .suppliers-secondary-button,
+    .admin-period-select,
+    .admin-view-button,
+    .admin-empty-button,
+    .admin-quick-action,
+    .categories-icon-btn.edit,
+    .inventory-icon-btn.edit,
+    .supplier-edit-button,
+    .customers-edit-button
+  ):hover {
+  background-color: var(--theme-hover);
+}
+
+[data-theme="dark"]
+  :is(
+    .categories-btn-primary,
+    .customers-primary-button,
+    .inventory-btn-primary,
+    .create-inv-submit-btn,
+    .create-inv-btn-primary,
+    .invoices-btn-primary,
+    .inv-details-btn-primary,
+    .staff-page .staff-primary-button,
+    .staff-btn-primary,
+    .suppliers-primary-button,
+    .admin-primary-button,
+    .admin-banner-primary
+  ) {
+  background-color: var(--theme-button);
+  color: var(--theme-text);
+  border-color: var(--theme-button);
+}
+
+[data-theme="dark"]
+  :is(
+    .categories-btn-primary,
+    .customers-primary-button,
+    .inventory-btn-primary,
+    .create-inv-submit-btn,
+    .create-inv-btn-primary,
+    .invoices-btn-primary,
+    .inv-details-btn-primary,
+    .staff-page .staff-primary-button,
+    .staff-btn-primary,
+    .suppliers-primary-button,
+    .admin-primary-button,
+    .admin-banner-primary
+  ):hover:not(:disabled) {
+  background-color: var(--theme-button-hover);
+}
+
+[data-theme="dark"]
+  :is(
+    .categories-btn-danger,
+    .customers-danger-button,
+    .inventory-btn-danger,
+    .staff-page .staff-danger-button,
+    .suppliers-danger-button,
+    .customers-delete-button,
+    .supplier-delete-button,
+    .inventory-icon-btn.delete
+  ) {
+  background-color: var(--theme-danger-bg);
+  color: var(--theme-danger);
+  border-color: var(--theme-border);
+}
+
+[data-theme="dark"]
+  :is(
+    .categories-form-error,
+    .create-inv-alert-error,
+    .create-inv-modal-error,
+    .customers-form-error,
+    .inventory-form-error,
+    .staff-page .staff-form-error,
+    .suppliers-form-error,
+    .signin-error
+  ) {
+  background-color: var(--theme-danger-bg);
+  color: var(--theme-danger);
+  border-color: var(--theme-border);
+}
+
+[data-theme="dark"]
+  :is(
+    .categories-modal-overlay,
+    .create-inv-modal-overlay,
+    .customers-modal-overlay,
+    .inventory-modal-overlay,
+    .staff-page .staff-modal-overlay,
+    .suppliers-modal-overlay
+  ) {
+  background-color: rgba(8, 6, 14, 0.78);
+}
+
+[data-theme="dark"]
+  :is(
+    .categories-modal,
+    .create-inv-modal,
+    .customers-modal,
+    .inventory-modal,
+    .staff-page .staff-modal,
+    .suppliers-modal
+  ) {
+  background-color: var(--theme-surface);
+  color: var(--theme-text);
+  border: 1px solid var(--theme-border);
+}
+
+[data-theme="dark"]
+  :is(
+    .categories-modal-header,
+    .create-inv-modal-header,
+    .customers-modal-header,
+    .inventory-modal-header,
+    .staff-page .staff-modal-header,
+    .suppliers-modal-header,
+    .categories-modal-actions,
+    .create-inv-modal-actions,
+    .customers-modal-footer,
+    .inventory-modal-actions,
+    .staff-page .staff-modal-footer,
+    .suppliers-modal-footer,
+    .customers-table-footer,
+    .suppliers-table-footer,
+    .staff-page .staff-table-footer
+  ) {
+  border-color: var(--theme-border);
+}
+
+[data-theme="dark"]
+  :is(
+    .categories-state,
+    .create-inv-state,
+    .inventory-state,
+    .invoices-state,
+    .inv-details-state,
+    .staff-dashboard-state,
+    .admin-dashboard-state,
+    .categories-empty,
+    .create-inv-empty,
+    .inventory-empty,
+    .invoices-empty,
+    .staff-empty,
+    .admin-empty-state,
+    .customers-empty-state,
+    .suppliers-empty-state
+  ) {
+  color: var(--theme-secondary);
+}
+
+[data-theme="dark"]
+  :is(
+    .categories-spinner,
+    .create-inv-spinner,
+    .inventory-spinner,
+    .invoices-spinner,
+    .inv-details-spinner,
+    .customers-spinner,
+    .staff-spinner,
+    .staff-loading-spinner,
+    .suppliers-spinner,
+    .admin-loading-spinner
+  ) {
+  color: var(--theme-primary);
+}
+
+[data-theme="dark"]
+  :is(
+    .categories-code-badge,
+    .create-inv-items-count,
+    .create-inv-added-badge,
+    .inventory-form-badge,
+    .invoices-stat-currency,
+    .admin-stock-badge,
+    .staff-role,
+    .inv-receipt-label,
+    .invoices-page-number.active
+  ) {
+  background-color: var(--theme-accent);
+  color: var(--theme-primary);
+}
+
+[data-theme="dark"]
+  :is(
+    .invoices-page .invoices-stat-card.active,
+    .inventory-page .inventory-stat-card.active
+  ) {
+  background-color: var(--theme-accent);
+  border-color: var(--theme-primary);
+  color: var(--theme-text);
+}
+
+[data-theme="dark"]
+  :is(
+    .categories-row-icon,
+    .inventory-row-icon,
+    .inventory-details-placeholder,
+    .inventory-upload-box,
+    .staff-page .staff-upload-box,
+    .create-inv-product-icon,
+    .customer-avatar,
+    .supplier-avatar,
+    .staff-page .staff-avatar
+  ) {
+  background-color: var(--theme-accent);
+  color: var(--theme-primary);
+  border-color: var(--theme-border);
+}
+
+[data-theme="dark"]
+  :is(.inventory-upload-preview, .staff-page .staff-upload-preview) {
+  background-color: var(--theme-input);
+  border-color: var(--theme-border);
+}
+
+[data-theme="dark"]
+  :is(
+    .sidebar-profile-settings,
+    .sidebar-theme-selector,
+    .sidebar-theme-option,
+    .sidebar-profile-trigger:hover
+  ) {
+  background-color: var(--theme-hover);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+
+[data-theme="dark"] .sidebar-theme-option.selected {
+  background-color: var(--theme-button);
+  color: var(--theme-text);
+}
+
+[data-theme="dark"]
+  :is(
+    .sidebar-logo,
+    .signin-main-logo,
+    .signin-mobile-brand img,
+    .inv-receipt-logo img
+  ) {
+  background-color: #ffffff;
+}
+
+[data-theme="dark"] .admin-dashboard .recharts-cartesian-grid line {
+  stroke: var(--theme-border);
+}
+
+[data-theme="dark"]
+  .admin-dashboard
+  :is(.recharts-text, .recharts-legend-item-text) {
+  fill: var(--theme-secondary);
+  color: var(--theme-secondary);
+}
+
+[data-theme="dark"] .admin-dashboard .recharts-default-tooltip {
+  background-color: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  color: var(--theme-text);
+}
+
+[data-theme="dark"]
+  .admin-dashboard
+  :is(.recharts-tooltip-label, .recharts-tooltip-item) {
+  color: var(--theme-text);
+}
+
+[data-theme="dark"]
+  .customers-page
+  :is(.customers-stat-card, .customers-table-card, .customers-modal),
+[data-theme="dark"]
+  .suppliers-page
+  :is(.suppliers-stat-card, .suppliers-table-card, .suppliers-modal),
+[data-theme="dark"] .invoices-page :is(.invoices-stat-card, .invoices-card),
+[data-theme="dark"] .create-inv-page :is(.create-inv-card, .create-inv-modal),
+[data-theme="dark"] .inv-details-page .inv-receipt-card {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+  box-shadow: var(--theme-shadow);
+}
+
+[data-theme="dark"]
+  .customers-page
+  :is(
+    .customer-name,
+    .customers-table td,
+    .customers-modal-title h2,
+    .customers-form-group label
+  ),
+[data-theme="dark"]
+  .suppliers-page
+  :is(
+    .supplier-name,
+    .supplier-contact,
+    .suppliers-table td,
+    .suppliers-modal-title h2,
+    .suppliers-form-group label
+  ),
+[data-theme="dark"]
+  .invoices-page
+  :is(
+    .invoices-header h1,
+    .invoices-stat-card h3,
+    .invoices-id-text,
+    .invoices-customer-cell,
+    .invoices-amount-cell,
+    .invoices-table td
+  ),
+[data-theme="dark"]
+  .create-inv-page
+  :is(
+    .create-inv-product-name,
+    .create-inv-item-name,
+    .create-inv-line-total,
+    .create-inv-summary-row strong,
+    .create-inv-total-banner strong
+  ),
+[data-theme="dark"]
+  .inv-details-page
+  :is(
+    .inv-receipt-label,
+    .inv-receipt-number-row strong,
+    .inv-receipt-brand h2,
+    .inv-customer-link,
+    .inv-meta-item strong,
+    .inv-items-section h3,
+    .inv-items-table td,
+    .inv-product-link,
+    .inv-total-row strong,
+    .inv-receipt-footer h4
+  ) {
+  color: var(--theme-text);
+}
+
+[data-theme="dark"]
+  .customers-page
+  :is(
+    .customers-contact,
+    .customers-table-header p,
+    .customers-table-footer,
+    .customers-stat-info > span,
+    .customers-stat-info p
+  ),
+[data-theme="dark"]
+  .suppliers-page
+  :is(
+    .supplier-contact,
+    .suppliers-table-header p,
+    .suppliers-table-footer,
+    .suppliers-stat-info > span,
+    .suppliers-stat-info p
+  ),
+[data-theme="dark"]
+  .invoices-page
+  :is(
+    .invoices-breadcrumb,
+    .invoices-subtitle,
+    .invoices-stat-top span,
+    .invoices-stat-currency span,
+    .invoices-muted-cell,
+    .invoices-footer
+  ),
+[data-theme="dark"]
+  .create-inv-page
+  :is(
+    .create-inv-product-sku,
+    .create-inv-item-sku,
+    .create-inv-product-stock,
+    .create-inv-summary-row,
+    .create-inv-stock-note
+  ),
+[data-theme="dark"]
+  .inv-details-page
+  :is(
+    .inv-receipt-date,
+    .inv-section-kicker,
+    .inv-customer-meta li,
+    .inv-meta-item span,
+    .inv-product-sku,
+    .inv-total-row,
+    .inv-currency-note,
+    .inv-receipt-footer p
+  ) {
+  color: var(--theme-secondary);
+}
+
+[data-theme="dark"]
+  .customers-page
+  :is(
+    .customers-search,
+    .customers-search input,
+    .customers-form-group input,
+    .customers-form-group textarea
+  ),
+[data-theme="dark"]
+  .suppliers-page
+  :is(
+    .suppliers-search,
+    .suppliers-search input,
+    .suppliers-form-group input,
+    .suppliers-form-group textarea
+  ),
+[data-theme="dark"]
+  .invoices-page
+  :is(.invoices-search-box, .invoices-search-box input, .invoices-select),
+[data-theme="dark"]
+  .create-inv-page
+  :is(
+    .create-inv-search-box,
+    .create-inv-search-box input,
+    .create-inv-select,
+    .create-inv-qty-input,
+    .create-inv-form-group input
+  ) {
+  background: var(--theme-input);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+
+[data-theme="dark"]
+  .customers-page
+  :is(
+    .customers-search input,
+    .customers-form-group input,
+    .customers-form-group textarea
+  )::placeholder,
+[data-theme="dark"]
+  .suppliers-page
+  :is(
+    .suppliers-search input,
+    .suppliers-form-group input,
+    .suppliers-form-group textarea
+  )::placeholder,
+[data-theme="dark"]
+  :is(.invoices-search-box input, .create-inv-search-box input)::placeholder {
+  color: var(--theme-secondary);
+  opacity: 1;
+}
+
+[data-theme="dark"]
+  .customers-page
+  :is(.customers-table th, .customers-table td),
+[data-theme="dark"]
+  .suppliers-page
+  :is(.suppliers-table th, .suppliers-table td),
+[data-theme="dark"] .invoices-page .invoices-table :is(th, td),
+[data-theme="dark"] .inv-details-page .inv-items-table td {
+  border-color: var(--theme-border);
+}
+
+[data-theme="dark"] .customers-page .customers-table th,
+[data-theme="dark"] .suppliers-page .suppliers-table th,
+[data-theme="dark"] .invoices-page .invoices-table th,
+[data-theme="dark"] .inv-details-page .inv-items-table thead {
+  background: var(--theme-table-header);
+  color: var(--theme-secondary);
+}
+
+[data-theme="dark"]
+  .customers-page
+  :is(
+    .customers-table tbody tr:hover,
+    .customers-secondary-button:hover,
+    .customers-refresh-button:hover
+  ),
+[data-theme="dark"]
+  .suppliers-page
+  :is(
+    .suppliers-table tbody tr:hover,
+    .suppliers-secondary-button:hover,
+    .suppliers-refresh-button:hover
+  ),
+[data-theme="dark"] .invoices-page .invoices-table tbody tr:hover {
+  background: var(--theme-hover);
+}
+
+[data-theme="dark"]
+  .customers-page
+  :is(.customers-edit-button, .customers-delete-button),
+[data-theme="dark"]
+  .suppliers-page
+  :is(.supplier-edit-button, .supplier-delete-button) {
+  color: var(--theme-primary);
+  border-color: var(--theme-border);
+}
+
+[data-theme="dark"]
+  .invoices-page
+  :is(.invoices-stat-icon.purple, .invoices-row-icon) {
+  background: var(--theme-accent);
+  color: var(--theme-primary);
+}
+
+[data-theme="dark"] .invoices-page .invoices-stat-icon.blue {
+  background: var(--theme-input);
+  color: var(--theme-secondary);
+}
+
+[data-theme="dark"] .invoices-page .invoices-stat-icon.green {
+  background: var(--theme-success-bg);
+  color: var(--theme-success);
+}
+
+[data-theme="dark"] .invoices-page .invoices-page-number.active {
+  background: var(--theme-button);
+  color: var(--theme-text);
+  border-color: var(--theme-button);
+}
+
+[data-theme="dark"]
+  .inv-details-page
+  :is(
+    .inv-receipt-top,
+    .inv-receipt-info-grid,
+    .inv-items-table td,
+    .inv-receipt-footer
+  ) {
+  border-color: var(--theme-border);
+}
+
+[data-theme="dark"] .inv-details-page .inv-grand-total {
+  background: var(--theme-accent);
+}
+
+[data-theme="dark"] .inv-details-page .inv-grand-total :is(span, strong) {
+  color: var(--theme-primary);
+}
+
+@page {
+  size: letter landscape;
+  margin: 0.4in;
+}
+
+@media print {
+  html,
+  body,
+  #root,
+  .dashboard-layout,
+  .dashboard-content,
+  html[data-theme] body .dashboard-layout .dashboard-content .inv-details-page,
+  .inv-table-wrapper {
+    display: block;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    position: static;
+    background: #ffffff;
+    color: #211a30;
+  }
+
+  .sidebar,
+  .no-print {
+    display: none;
+  }
+  .dashboard-layout,
+  .dashboard-content {
+    width: 100%;
+  }
+  html[data-theme] body .dashboard-layout .dashboard-content .inv-details-page {
+    width: 100%;
+    color: #211a30;
+  }
+  html[data-theme]
+    body
+    .dashboard-layout
+    .dashboard-content
+    .inv-details-page
+    .inv-receipt-card {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 32px 34px;
+    overflow: visible;
+    color: #211a30;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-top: 5px solid #4a2e7f;
+    border-radius: 14px;
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  html[data-theme]
+    body
+    .dashboard-layout
+    .dashboard-content
+    .inv-details-page
+    .inv-receipt-card
+    * {
+    max-height: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .inv-receipt-top,
+  .inv-receipt-info-grid,
+  .inv-summary-section,
+  .inv-totals-box,
+  .inv-receipt-footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .inv-table-wrapper {
+    width: 100%;
+    overflow: visible;
+  }
+  .inv-items-table {
+    width: 100%;
+    table-layout: auto;
+    white-space: normal;
+  }
+  .inv-items-table thead {
+    display: table-header-group;
+  }
+  .inv-items-table tfoot {
+    display: table-footer-group;
+  }
+  .inv-items-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  html[data-theme]
+    body
+    .dashboard-layout
+    .dashboard-content
+    .inv-details-page
+    .inv-receipt-card
+    :is(
+      .inv-receipt-brand h2,
+      .inv-receipt-number-row strong,
+      .inv-customer-link,
+      .inv-grand-total span,
+      .inv-grand-total strong,
+      .inv-product-link
+    ) {
+    color: #4a2e7f;
+  }
+  html[data-theme]
+    body
+    .dashboard-layout
+    .dashboard-content
+    .inv-details-page
+    .inv-receipt-card
+    :is(
+      .inv-receipt-brand p,
+      .inv-receipt-date,
+      .inv-section-kicker,
+      .inv-customer-meta li,
+      .inv-meta-item span,
+      .inv-product-sku,
+      .inv-total-row,
+      .inv-currency-note,
+      .inv-receipt-footer p
+    ) {
+    color: #81798e;
+  }
+  html[data-theme]
+    body
+    .dashboard-layout
+    .dashboard-content
+    .inv-details-page
+    .inv-receipt-card
+    :is(
+      .inv-receipt-label,
+      .inv-meta-item strong,
+      .inv-items-section h3,
+      .inv-items-table td,
+      .inv-total-row strong,
+      .inv-receipt-footer h4
+    ) {
+    color: #211a30;
+  }
+  html[data-theme]
+    body
+    .dashboard-layout
+    .dashboard-content
+    .inv-details-page
+    .inv-receipt-card
+    .inv-receipt-logo,
+  html[data-theme]
+    body
+    .dashboard-layout
+    .dashboard-content
+    .inv-details-page
+    .inv-receipt-card
+    .inv-grand-total {
+    background: #eee8f7;
+  }
+  html[data-theme]
+    body
+    .dashboard-layout
+    .dashboard-content
+    .inv-details-page
+    .inv-receipt-card
+    .inv-items-table
+    thead,
+  html[data-theme]
+    body
+    .dashboard-layout
+    .dashboard-content
+    .inv-details-page
+    .inv-receipt-card
+    .inv-items-table
+    th {
+    color: #ffffff;
+    background: #4a2e7f;
+  }
+  html[data-theme]
+    body
+    .dashboard-layout
+    .dashboard-content
+    .inv-details-page
+    .inv-receipt-card
+    .inv-profit-row
+    strong {
+    color: #15803d;
+  }
+  html[data-theme]
+    body
+    .dashboard-layout
+    .dashboard-content
+    .inv-details-page
+    .inv-receipt-card
+    :is(
+      .inv-receipt-top,
+      .inv-receipt-info-grid,
+      .inv-items-table td,
+      .inv-receipt-footer
+    ) {
+    border-color: #e5e7eb;
+  }
+}
