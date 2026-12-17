@@ -197,7 +197,7 @@ function CreateInvoicePage() {
         return;
       }
 
-      navigate("/dashboard/invoices");
+      navigate("/invoices");
     } catch (err) {
       setSubmitError("Unable to create invoice.");
     } finally {
@@ -319,7 +319,7 @@ function CreateInvoicePage() {
           <button
             type="button"
             className="create-inv-back-btn"
-            onClick={() => navigate("/dashboard/invoices")}
+            onClick={() => navigate("/invoices")}
             aria-label="Back to invoices"
           >
             <ArrowLeft size={18} />
@@ -415,7 +415,9 @@ function CreateInvoicePage() {
               filteredProducts.map((product) => {
                 const stock = Number(product.quantity || 0);
                 const minStock =
-                  product.minStock !== undefined ? Number(product.minStock) : 10;
+                  product.minStock !== undefined
+                    ? Number(product.minStock)
+                    : 10;
                 const isOutOfStock = stock <= 0;
                 const isLowStock = !isOutOfStock && stock <= minStock;
                 const cartItem = getCartItem(product._id);
@@ -441,9 +443,7 @@ function CreateInvoicePage() {
                             isOutOfStock ? "out" : isLowStock ? "low" : "in"
                           }`}
                         >
-                          {isOutOfStock
-                            ? "Out of stock"
-                            : `${stock} available`}
+                          {isOutOfStock ? "Out of stock" : `${stock} available`}
                         </div>
                       </div>
                     </div>
@@ -506,8 +506,7 @@ function CreateInvoicePage() {
                 <tbody>
                   {cart.map(({ product, quantity }) => {
                     const maxStock = Number(product.quantity || 0);
-                    const lineTotal =
-                      Number(product.sellPrice || 0) * quantity;
+                    const lineTotal = Number(product.sellPrice || 0) * quantity;
 
                     return (
                       <tr key={product._id}>

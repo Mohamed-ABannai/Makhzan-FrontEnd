@@ -64,7 +64,7 @@ function App() {
           />
 
           <Route
-            path="/dashboard/customers"
+            path="/customers"
             element={
               user ? (
                 <CustomersPage user={user} />
@@ -75,7 +75,7 @@ function App() {
           />
 
           <Route
-            path="/dashboard/suppliers"
+            path="/suppliers"
             element={
               user ? (
                 <SuppliersPage user={user} />
@@ -86,7 +86,7 @@ function App() {
           />
 
           <Route
-            path="/dashboard/categories"
+            path="/categories"
             element={
               user ? (
                 <CategoriesPage user={user} />
@@ -97,7 +97,7 @@ function App() {
           />
 
           <Route
-            path="/dashboard/inventory"
+            path="/inventory"
             element={
               user ? (
                 <InventoryPage user={user} />
@@ -108,7 +108,7 @@ function App() {
           />
 
           <Route
-            path="/dashboard/staff"
+            path="/staff"
             element={
               user?.role === "admin" ? (
                 <StaffPage user={user} />
@@ -119,7 +119,7 @@ function App() {
           />
 
           <Route
-            path="/dashboard/invoices"
+            path="/invoices"
             element={
               user ? (
                 <InvoicesPage user={user} />
@@ -130,7 +130,7 @@ function App() {
           />
 
           <Route
-            path="/dashboard/invoices/new"
+            path="/invoices/new"
             element={
               user ? (
                 <CreateInvoicePage user={user} />
@@ -141,7 +141,7 @@ function App() {
           />
 
           <Route
-            path="/dashboard/invoices/:id"
+            path="/invoices/:id"
             element={
               user ? (
                 <InvoiceDetailsPage user={user} />

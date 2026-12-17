@@ -215,7 +215,7 @@ function InvoicesPage({ user }) {
         <button
           type="button"
           className="invoices-btn-primary"
-          onClick={() => navigate("/dashboard/invoices/new")}
+          onClick={() => navigate("/invoices/new")}
         >
           <Plus size={17} />
           Create Invoice
@@ -344,9 +344,7 @@ function InvoicesPage({ user }) {
                 {paginatedInvoices.map((invoice) => (
                   <tr
                     key={invoice._id}
-                    onClick={() =>
-                      navigate(`/dashboard/invoices/${invoice._id}`)
-                    }
+                    onClick={() => navigate(`/invoices/${invoice._id}`)}
                   >
                     <td>
                       <div className="invoices-id-cell">
@@ -383,9 +381,7 @@ function InvoicesPage({ user }) {
                       <button
                         type="button"
                         className="invoices-view-btn"
-                        onClick={() =>
-                          navigate(`/dashboard/invoices/${invoice._id}`)
-                        }
+                        onClick={() => navigate(`/invoices/${invoice._id}`)}
                       >
                         <Eye size={14} />
                         View

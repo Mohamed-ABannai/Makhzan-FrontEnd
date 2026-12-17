@@ -190,7 +190,7 @@ function InvoiceDetailsPage({ user }) {
             <button
               type="button"
               className="inv-details-back-btn"
-              onClick={() => navigate("/dashboard/invoices")}
+              onClick={() => navigate("/invoices")}
               aria-label="Back to invoices"
             >
               <ArrowLeft size={18} />
@@ -272,7 +272,7 @@ function InvoiceDetailsPage({ user }) {
             <button
               type="button"
               className="inv-customer-link"
-              onClick={() => navigate("/dashboard/customers")}
+              onClick={() => navigate("/customers")}
               title="View customers"
             >
               {customer.shopName || "Unknown Customer"}
@@ -342,7 +342,7 @@ function InvoiceDetailsPage({ user }) {
                         <button
                           type="button"
                           className="inv-product-link"
-                          onClick={() => navigate("/dashboard/inventory")}
+                          onClick={() => navigate("/inventory")}
                         >
                           {product.name || "Product"}
                         </button>
