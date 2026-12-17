@@ -1198,3 +1198,204 @@
     animation: none;
   }
 }
+
+
+[data-theme="dark"] .admin-dashboard {
+  --admin-primary: var(--primary-purple);
+  --admin-accent: var(--hover-color);
+  --admin-text: var(--primary-text);
+  --admin-secondary: var(--secondary-text);
+  --admin-border: var(--border-color);
+  --admin-white: var(--surface-color);
+}
+
+[data-theme="dark"] .admin-welcome-banner {
+  background: #382457;
+}
+
+[data-theme="dark"] .admin-refresh-button:hover,
+[data-theme="dark"] .admin-stat-card:hover,
+[data-theme="dark"] .admin-management-card:hover,
+[data-theme="dark"] .admin-quick-action:hover {
+  border-color: #69518c;
+}
+
+[data-theme="dark"] .admin-stat-icon.purple {
+  color: var(--primary-purple);
+  background: var(--hover-color);
+}
+
+[data-theme="dark"] .admin-stat-icon.green {
+  color: var(--success-color);
+  background: var(--success-background);
+}
+
+[data-theme="dark"] .admin-stat-icon.blue {
+  color: #93c5fd;
+  background: #1e304d;
+}
+
+[data-theme="dark"] .admin-management-card:hover {
+  background: var(--hover-color);
+}
+
+[data-theme="dark"] .admin-management-arrow,
+[data-theme="dark"] .admin-quick-action-arrow {
+  color: var(--secondary-text);
+}
+
+[data-theme="dark"] .admin-quick-action {
+  background: #252136;
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .admin-quick-action:hover {
+  background: var(--hover-color);
+}
+
+[data-theme="dark"] .admin-period-select {
+  background: var(--input-background);
+  color: var(--primary-text);
+}
+
+[data-theme="dark"] .admin-empty-donut {
+  border-color: var(--hover-color);
+}
+
+[data-theme="dark"] .admin-view-button,
+[data-theme="dark"] .admin-empty-button,
+[data-theme="dark"] .admin-invoice-id {
+  background: var(--hover-color);
+  color: var(--primary-purple);
+}
+
+[data-theme="dark"] .admin-view-button:hover,
+[data-theme="dark"] .admin-empty-button:hover,
+[data-theme="dark"] .admin-invoice-id:hover {
+  background: #403256;
+}
+
+[data-theme="dark"] .admin-invoices-table thead {
+  background: var(--table-header-background);
+}
+
+[data-theme="dark"] .admin-invoices-table td {
+  border-bottom-color: var(--border-color);
+  color: var(--secondary-text);
+}
+
+[data-theme="dark"] .admin-invoices-table .admin-invoice-amount {
+  color: var(--primary-text);
+}
+
+[data-theme="dark"] .admin-invoices-table tbody tr:hover {
+  background: var(--hover-color);
+}
+
+[data-theme="dark"] .admin-alert-icon,
+[data-theme="dark"] .admin-stock-icon.warning,
+[data-theme="dark"] .admin-stock-badge.warning {
+  background: var(--warning-background);
+  color: var(--warning-color);
+}
+
+[data-theme="dark"] .admin-stock-icon.danger,
+[data-theme="dark"] .admin-stock-badge.danger {
+  background: var(--danger-background);
+  color: var(--danger-color);
+}
+
+[data-theme="dark"] .admin-stock-item {
+  border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .admin-stock-progress {
+  background: var(--hover-color);
+}
+
+[data-theme="dark"] .admin-progress-warning {
+  background: #f59e0b;
+}
+
+[data-theme="dark"] .admin-progress-danger {
+  background: #ef4444;
+}
+
+[data-theme="dark"] .admin-stock-footer {
+  background: #252136;
+  border-color: var(--border-color);
+  color: var(--primary-purple);
+}
+
+[data-theme="dark"] .admin-stock-footer:hover {
+  background: var(--hover-color);
+}
+
+[data-theme="dark"] .admin-empty-icon {
+  background: var(--hover-color);
+  color: var(--primary-purple);
+}
+
+[data-theme="dark"] .admin-stock-healthy .admin-empty-icon {
+  background: var(--success-background);
+  color: var(--success-color);
+}
+
+[data-theme="dark"] .admin-dashboard-state {
+  color: var(--primary-purple);
+}
+
+[data-theme="dark"] .admin-dashboard-state h3 {
+  color: var(--primary-text);
+}
+
+[data-theme="dark"] .admin-dashboard-state p {
+  color: var(--secondary-text);
+}
+
+[data-theme="dark"] .admin-error-state > svg {
+  color: var(--danger-color);
+}
+
+[data-theme="dark"] .admin-primary-button {
+  background: #a78bfa;
+  border-color: #a78bfa;
+  color: #211634;
+}
+
+[data-theme="dark"] .admin-primary-button:hover {
+  background: #c4b5fd;
+  border-color: #c4b5fd;
+}
+
+[data-theme="dark"] .admin-dashboard .recharts-cartesian-grid line {
+  stroke: var(--border-color);
+}
+
+[data-theme="dark"] .admin-dashboard .recharts-cartesian-axis-tick-value {
+  fill: var(--secondary-text);
+}
+
+[data-theme="dark"] .admin-dashboard .recharts-default-tooltip {
+  background: var(--surface-color) !important;
+  border-color: var(--border-color) !important;
+  border-radius: 8px;
+}
+
+[data-theme="dark"] .admin-dashboard .recharts-tooltip-label {
+  color: var(--primary-text) !important;
+}
+
+[data-theme="dark"] .admin-dashboard .recharts-tooltip-item {
+  color: var(--primary-purple) !important;
+}
+
+[data-theme="dark"] .admin-dashboard .recharts-tooltip-cursor {
+  stroke: var(--border-color);
+}
+
+[data-theme="dark"] .admin-dashboard button:focus-visible,
+[data-theme="dark"] .admin-dashboard select:focus-visible,
+[data-theme="dark"] .admin-dashboard-state button:focus-visible {
+  outline-color: var(--primary-purple);
+}

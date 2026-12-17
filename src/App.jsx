@@ -30,6 +30,11 @@ function App() {
     setUser(null);
   }
 
+  useEffect(() => {
+  const savedTheme = localStorage.getItem("theme") || "light";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+}, []);
+
   return (
     <div className={user ? "dashboard-layout" : "auth-layout"}>
       {user && <Sidebar user={user} handleLogout={handleLogout} />}

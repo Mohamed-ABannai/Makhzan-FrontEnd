@@ -391,3 +391,179 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+[data-theme="dark"] .staff-dashboard {
+  color: var(--primary-text);
+}
+
+[data-theme="dark"] .staff-dashboard-state {
+  color: var(--primary-purple);
+}
+
+[data-theme="dark"] .staff-dashboard-state h3 {
+  color: var(--primary-text);
+}
+
+[data-theme="dark"] .staff-dashboard-state p {
+  color: var(--secondary-text);
+}
+
+[data-theme="dark"] .staff-error-state > svg {
+  color: var(--danger-color);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-header h1 {
+  color: var(--primary-text);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-breadcrumb {
+  color: var(--secondary-text);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-date {
+  background: var(--surface-color);
+  border-color: var(--border-color);
+  color: var(--secondary-text);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-banner {
+  background: #382457;
+}
+
+[data-theme="dark"] .staff-dashboard .staff-banner h2 {
+  color: var(--primary-text);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-banner p {
+  color: #dcd2eb;
+}
+
+[data-theme="dark"] .staff-dashboard .staff-btn-primary {
+  background: var(--primary-purple);
+  border-color: var(--primary-purple);
+  color: #211634;
+}
+
+[data-theme="dark"] .staff-dashboard .staff-btn-primary:hover {
+  background: #c4b5fd;
+  border-color: #c4b5fd;
+}
+
+[data-theme="dark"] .staff-dashboard .staff-btn-secondary {
+  background: var(--surface-color);
+  border-color: var(--border-color);
+  color: var(--primary-text);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-btn-secondary:hover {
+  background: var(--hover-color);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-stat-card,
+[data-theme="dark"] .staff-dashboard .staff-card {
+  background: var(--surface-color);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-stat-top span {
+  color: var(--secondary-text);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-stat-card h3,
+[data-theme="dark"] .staff-dashboard .staff-card-header h3 {
+  color: var(--primary-text);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-stat-icon.purple {
+  background: var(--hover-color);
+  color: var(--primary-purple);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-stat-icon.blue {
+  background: #1e304d;
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .staff-dashboard .staff-stat-icon.warning {
+  background: var(--warning-background);
+  color: var(--warning-color);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-stat-icon.green {
+  background: var(--success-background);
+  color: var(--success-color);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-link-btn {
+  color: var(--primary-purple);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-link-btn:hover {
+  background: var(--hover-color);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-table th {
+  border-bottom-color: var(--border-color);
+  color: var(--secondary-text);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-table td {
+  border-bottom-color: var(--border-color);
+  color: var(--primary-text);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-table tbody tr:hover {
+  background: var(--hover-color);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-invoice-id,
+[data-theme="dark"] .staff-dashboard .staff-table td.staff-invoice-id {
+  color: var(--primary-purple);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-invoice-amount {
+  color: var(--primary-text);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-table-note {
+  color: var(--secondary-text);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-alert-item {
+  border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-alert-icon {
+  background: var(--hover-color);
+  color: var(--primary-purple);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-alert-top h4 {
+  color: var(--primary-text);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-left-text {
+  color: var(--secondary-text);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-out-text {
+  color: var(--danger-color);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-progress-bar {
+  background: var(--border-color);
+}
+
+[data-theme="dark"] .staff-dashboard .staff-progress-fill {
+  background: #f59e0b;
+}
+
+[data-theme="dark"] .staff-dashboard .staff-empty {
+  color: var(--secondary-text);
+}
+
+[data-theme="dark"] .staff-dashboard button:focus-visible {
+  outline: 2px solid var(--primary-purple);
+  outline-offset: 3px;
+}
