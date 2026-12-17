@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router";
+import html2pdf from "html2pdf.js";
 import {
   ArrowLeft,
   Printer,
@@ -19,26 +20,35 @@ import { getInvoice, getInvoices } from "../services/invoiceService";
 import Logo from "../assets/images/Makhzan-erp.png";
 import "../styles/InvoiceDetailsPage.css";
 
+function getProduct(item) {
+  return item.inventory || item.product || {};
+}
+
+function getUnitPrice(item) {
+  return Number(item.unitPrice ?? getProduct(item).sellPrice ?? 0);
+}
+
 function InvoiceDetailsPage({ user }) {
   const { id } = useParams();
   const navigate = useNavigate();
-  const isAdmin = user && user.role === "admin";
+  const isAdmin = user?.role === "admin";
+  const receiptRef = useRef(null);
 
   const [invoice, setInvoice] = useState(null);
   const [invoiceNumber, setInvoiceNumber] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [downloading, setDownloading] = useState(false);
 
   async function fetchInvoiceDetails() {
     try {
       setLoading(true);
       setError("");
+      setInvoiceNumber(1);
 
-      const [invoiceData, allInvoicesData] = await Promise.all([
-        getInvoice(id),
-        getInvoices(),
-      ]);
+      const invoiceData = await getInvoice(id);
+      const allInvoices = await getInvoices();
 
       if (typeof invoiceData === "string") {
         setError(invoiceData);
@@ -47,16 +57,12 @@ function InvoiceDetailsPage({ user }) {
 
       setInvoice(invoiceData);
 
-      if (Array.isArray(allInvoicesData)) {
-        const sorted = [...allInvoicesData].sort(
+      if (Array.isArray(allInvoices)) {
+        const sorted = [...allInvoices].sort(
           (a, b) => new Date(a.createdAt) - new Date(b.createdAt),
         );
-        const foundIndex = sorted.findIndex(
-          (item) => item._id === invoiceData._id,
-        );
-        if (foundIndex !== -1) {
-          setInvoiceNumber(foundIndex + 1);
-        }
+        const index = sorted.findIndex((item) => item._id === invoiceData._id);
+        if (index !== -1) setInvoiceNumber(index + 1);
       }
     } catch (err) {
       setError("Unable to load invoice details.");
@@ -99,15 +105,19 @@ function InvoiceDetailsPage({ user }) {
 
   const formattedNumber = `#INV-${String(invoiceNumber).padStart(4, "0")}`;
 
-  const formattedDate = new Date(invoice.createdAt).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
+  const formattedDate = new Date(invoice.createdAt).toLocaleDateString(
+    "en-GB",
+    {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    },
+  );
 
   const creator = invoice.createdBy || invoice.user;
   const creatorName = creator?.firstName || creator?.username || "Staff";
 
+  const customer = invoice.customer || {};
   const items = Array.isArray(invoice.items) ? invoice.items : [];
 
   const totalProducts = items.length;
@@ -116,26 +126,49 @@ function InvoiceDetailsPage({ user }) {
     0,
   );
 
-  // Admin-only estimated profit calculation
   let estimatedProfit = 0;
   let hasCostData = false;
 
-  for (const item of items) {
-    const product = item.inventory || item.product || {};
-    const unitPrice = Number(item.unitPrice ?? product.sellPrice ?? 0);
-    const qty = Number(item.quantity || 0);
-
-    if (product.costPrice !== undefined && product.costPrice !== null) {
+  items.forEach((item) => {
+    const { costPrice } = getProduct(item);
+    if (costPrice !== undefined && costPrice !== null) {
       hasCostData = true;
-      estimatedProfit += (unitPrice - Number(product.costPrice)) * qty;
+      estimatedProfit +=
+        (getUnitPrice(item) - Number(costPrice)) * Number(item.quantity || 0);
     }
-  }
+  });
 
-  function handlePrintOrPdf() {
+  function handlePrint() {
     const previousTitle = document.title;
     document.title = formattedNumber.replace("#", "");
+
     window.print();
+
     document.title = previousTitle;
+  }
+
+  async function handleDownloadPdf() {
+    if (downloading) return;
+    setDownloading(true);
+
+    try {
+      await html2pdf()
+        .set({
+          margin: 10,
+          filename: `${formattedNumber.replace("#", "")}.pdf`,
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            ignoreElements: (el) => el.classList.contains("no-print"),
+          },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        })
+        .from(receiptRef.current)
+        .save();
+    } finally {
+      setDownloading(false);
+    }
   }
 
   function handleCopyNumber() {
@@ -147,7 +180,6 @@ function InvoiceDetailsPage({ user }) {
 
   return (
     <main className="inv-details-page">
-      {/* Top Header (Hidden when printing) */}
       <div className="inv-details-header no-print">
         <div>
           <p className="inv-details-breadcrumb">
@@ -177,7 +209,7 @@ function InvoiceDetailsPage({ user }) {
           <button
             type="button"
             className="inv-details-btn-secondary"
-            onClick={handlePrintOrPdf}
+            onClick={handlePrint}
           >
             <Printer size={16} />
             Print
@@ -186,17 +218,20 @@ function InvoiceDetailsPage({ user }) {
           <button
             type="button"
             className="inv-details-btn-primary"
-            onClick={handlePrintOrPdf}
+            onClick={handleDownloadPdf}
+            disabled={downloading}
           >
-            <Download size={16} />
-            Download PDF
+            {downloading ? (
+              <LoaderCircle size={16} className="inv-details-spinner" />
+            ) : (
+              <Download size={16} />
+            )}
+            {downloading ? "Downloading..." : "Download PDF"}
           </button>
         </div>
       </div>
 
-      {/* Printable Receipt Card */}
-      <section className="inv-receipt-card">
-        {/* Brand & Invoice Header */}
+      <section className="inv-receipt-card" ref={receiptRef}>
         <div className="inv-receipt-top">
           <div className="inv-receipt-brand">
             <div className="inv-receipt-logo">
@@ -230,7 +265,6 @@ function InvoiceDetailsPage({ user }) {
           </div>
         </div>
 
-        {/* Bill To & Invoice Information */}
         <div className="inv-receipt-info-grid">
           <div className="inv-bill-to">
             <span className="inv-section-kicker">BILL TO</span>
@@ -241,28 +275,28 @@ function InvoiceDetailsPage({ user }) {
               onClick={() => navigate("/dashboard/customers")}
               title="View customers"
             >
-              {invoice.customer?.shopName || "Unknown Customer"}
+              {customer.shopName || "Unknown Customer"}
             </button>
 
             <ul className="inv-customer-meta">
-              {invoice.customer?.contactName && (
+              {customer.contactName && (
                 <li>
                   <UserRound size={14} />
-                  <span>{invoice.customer.contactName}</span>
+                  <span>{customer.contactName}</span>
                 </li>
               )}
 
-              {invoice.customer?.phone && (
+              {customer.phone && (
                 <li>
                   <Phone size={14} />
-                  <span>{invoice.customer.phone}</span>
+                  <span>{customer.phone}</span>
                 </li>
               )}
 
-              {invoice.customer?.address && (
+              {customer.address && (
                 <li>
                   <MapPin size={14} />
-                  <span>{invoice.customer.address}</span>
+                  <span>{customer.address}</span>
                 </li>
               )}
             </ul>
@@ -283,7 +317,6 @@ function InvoiceDetailsPage({ user }) {
           </div>
         </div>
 
-        {/* Invoice Items Table */}
         <div className="inv-items-section">
           <h3>Invoice Items</h3>
 
@@ -299,12 +332,9 @@ function InvoiceDetailsPage({ user }) {
               </thead>
               <tbody>
                 {items.map((item, index) => {
-                  const product = item.inventory || item.product || {};
-                  const unitPrice = Number(
-                    item.unitPrice ?? product.sellPrice ?? 0,
-                  );
+                  const product = getProduct(item);
+                  const unitPrice = getUnitPrice(item);
                   const qty = Number(item.quantity || 0);
-                  const amount = unitPrice * qty;
 
                   return (
                     <tr key={item._id || product._id || index}>
@@ -323,7 +353,9 @@ function InvoiceDetailsPage({ user }) {
 
                       <td>{unitPrice.toFixed(3)}</td>
                       <td>{qty}</td>
-                      <td className="inv-item-amount">{amount.toFixed(3)}</td>
+                      <td className="inv-item-amount">
+                        {(unitPrice * qty).toFixed(3)}
+                      </td>
                     </tr>
                   );
                 })}
@@ -332,7 +364,6 @@ function InvoiceDetailsPage({ user }) {
           </div>
         </div>
 
-        {/* Currency Note & Totals */}
         <div className="inv-summary-section">
           <p className="inv-currency-note">All prices are in BHD.</p>
 
@@ -363,14 +394,12 @@ function InvoiceDetailsPage({ user }) {
           </div>
         </div>
 
-        {/* Receipt Footer */}
         <footer className="inv-receipt-footer">
           <h4>Thank you for your business!</h4>
           <p>Generated by Makhzan ERP</p>
         </footer>
       </section>
 
-      {/* Read-Only Notice (Hidden when printing) */}
       <div className="inv-readonly-notice no-print">
         <Lock size={15} />
         <span>This invoice is read-only and cannot be modified.</span>
