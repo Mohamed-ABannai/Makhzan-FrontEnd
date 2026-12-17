@@ -77,37 +77,37 @@ const quickActions = [
     title: "Manage Inventory",
     description: "Products and stock levels",
     icon: PackagePlus,
-    path: "/dashboard/inventory",
+    path: "/inventory",
   },
   {
     title: "Create Invoice",
     description: "Record a new sale",
     icon: ReceiptText,
-    path: "/dashboard/invoices/new",
+    path: "/invoices/new",
   },
   {
     title: "Manage Customers",
     description: "Customer information",
     icon: UserRoundPlus,
-    path: "/dashboard/customers",
+    path: "/customers",
   },
   {
     title: "Manage Staff",
     description: "Staff accounts and access",
     icon: ShieldCheck,
-    path: "/dashboard/staff",
+    path: "/staff",
   },
   {
     title: "Manage Suppliers",
     description: "Supplier information",
     icon: Truck,
-    path: "/dashboard/suppliers",
+    path: "/suppliers",
   },
   {
     title: "Manage Categories",
     description: "Product organization",
     icon: Layers,
-    path: "/dashboard/categories",
+    path: "/categories",
   },
 ];
 
@@ -426,7 +426,7 @@ function AdminDashboard({ user }) {
             <button
               type="button"
               className="admin-banner-primary"
-              onClick={() => navigate("/dashboard/inventory")}
+              onClick={() => navigate("/inventory")}
             >
               <Package size={18} />
               Manage Inventory
@@ -435,7 +435,7 @@ function AdminDashboard({ user }) {
             <button
               type="button"
               className="admin-banner-secondary"
-              onClick={() => navigate("/dashboard/invoices/new")}
+              onClick={() => navigate("/invoices/new")}
             >
               <Plus size={18} />
               Create Invoice
@@ -489,21 +489,21 @@ function AdminDashboard({ user }) {
           title="Total Customers"
           value={customers.length}
           icon={Users}
-          onClick={() => navigate("/dashboard/customers")}
+          onClick={() => navigate("/customers")}
         />
 
         <ManagementCard
           title="Total Suppliers"
           value={suppliers.length}
           icon={Truck}
-          onClick={() => navigate("/dashboard/suppliers")}
+          onClick={() => navigate("/suppliers")}
         />
 
         <ManagementCard
           title="Staff Members"
           value={staff.length}
           icon={ShieldCheck}
-          onClick={() => navigate("/dashboard/staff")}
+          onClick={() => navigate("/staff")}
         />
       </section>
 
@@ -632,7 +632,7 @@ function AdminDashboard({ user }) {
               title="No sales in this period"
               description="Sales analytics will appear when invoices are recorded within the selected period."
               actionLabel="View Invoices"
-              onAction={() => navigate("/dashboard/invoices")}
+              onAction={() => navigate("/invoices")}
             />
           )}
         </article>
@@ -710,7 +710,7 @@ function AdminDashboard({ user }) {
             <button
               type="button"
               className="admin-view-button"
-              onClick={() => navigate("/dashboard/invoices")}
+              onClick={() => navigate("/invoices")}
             >
               View All
               <ArrowRight size={15} />
@@ -737,9 +737,7 @@ function AdminDashboard({ user }) {
                         <button
                           type="button"
                           className="admin-invoice-id"
-                          onClick={() =>
-                            navigate(`/dashboard/invoices/${invoice._id}`)
-                          }
+                          onClick={() => navigate(`/invoices/${invoice._id}`)}
                         >
                           #INV-{String(invoice.invoiceNumber).padStart(4, "0")}
                         </button>
@@ -759,9 +757,7 @@ function AdminDashboard({ user }) {
                         <button
                           type="button"
                           className="admin-invoice-view"
-                          onClick={() =>
-                            navigate(`/dashboard/invoices/${invoice._id}`)
-                          }
+                          onClick={() => navigate(`/invoices/${invoice._id}`)}
                           aria-label={`View invoice ${invoice._id}`}
                         >
                           <ArrowUpRight size={17} />
@@ -778,7 +774,7 @@ function AdminDashboard({ user }) {
               title="No invoices yet"
               description="Your latest sales transactions will appear here."
               actionLabel="Create First Invoice"
-              onAction={() => navigate("/dashboard/invoices/new")}
+              onAction={() => navigate("/invoices/new")}
             />
           )}
         </article>
@@ -871,7 +867,7 @@ function AdminDashboard({ user }) {
           <button
             type="button"
             className="admin-stock-footer"
-            onClick={() => navigate("/dashboard/inventory")}
+            onClick={() => navigate("/inventory")}
           >
             View Inventory
             <ArrowRight size={16} />

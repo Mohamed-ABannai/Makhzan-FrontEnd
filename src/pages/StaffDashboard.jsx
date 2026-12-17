@@ -152,7 +152,7 @@ function StaffDashboard({ user }) {
           <button
             type="button"
             className="staff-btn-primary"
-            onClick={() => navigate("/dashboard/invoices/new")}
+            onClick={() => navigate("/invoices/new")}
           >
             <Plus size={17} />
             Create Invoice
@@ -161,7 +161,7 @@ function StaffDashboard({ user }) {
           <button
             type="button"
             className="staff-btn-secondary"
-            onClick={() => navigate("/dashboard/customers")}
+            onClick={() => navigate("/customers")}
           >
             <UserRoundPlus size={17} />
             Add Customer
@@ -226,7 +226,7 @@ function StaffDashboard({ user }) {
           <button
             type="button"
             className="staff-link-btn"
-            onClick={() => navigate("/dashboard/invoices")}
+            onClick={() => navigate("/invoices")}
           >
             View all
           </button>
@@ -248,9 +248,7 @@ function StaffDashboard({ user }) {
                   {recentInvoices.map((invoice) => (
                     <tr
                       key={invoice._id}
-                      onClick={() =>
-                        navigate(`/dashboard/invoices/${invoice._id}`)
-                      }
+                      onClick={() => navigate(`/invoices/${invoice._id}`)}
                     >
                       <td className="staff-invoice-id">
                         #INV-{String(invoice.invoiceNumber).padStart(4, "0")}
@@ -283,7 +281,7 @@ function StaffDashboard({ user }) {
           <button
             type="button"
             className="staff-link-btn"
-            onClick={() => navigate("/dashboard/inventory")}
+            onClick={() => navigate("/inventory")}
           >
             View inventory
           </button>

@@ -33,27 +33,27 @@ function Sidebar({ user, handleLogout }) {
           <span>Overview</span>
         </NavLink>
 
-        <NavLink to="/dashboard/categories" className="sidebar-link">
+        <NavLink to="/categories" className="sidebar-link">
           <Layers size={20} />
           <span>Categories</span>
         </NavLink>
 
-        <NavLink to="/dashboard/inventory" className="sidebar-link">
+        <NavLink to="/inventory" className="sidebar-link">
           <Package size={20} />
           <span>Inventory</span>
         </NavLink>
 
-        <NavLink to="/dashboard/invoices" className="sidebar-link">
+        <NavLink to="/invoices" className="sidebar-link">
           <ReceiptText size={20} />
           <span>Invoices</span>
         </NavLink>
 
-        <NavLink to="/dashboard/customers" className="sidebar-link">
+        <NavLink to="/customers" className="sidebar-link">
           <Users size={20} />
           <span>Customers</span>
         </NavLink>
 
-        <NavLink to="/dashboard/suppliers" className="sidebar-link">
+        <NavLink to="/suppliers" className="sidebar-link">
           <Truck size={20} />
           <span>Suppliers</span>
         </NavLink>
@@ -62,7 +62,7 @@ function Sidebar({ user, handleLogout }) {
           <div className="sidebar-admin">
             <p className="sidebar-label">Administration</p>
 
-            <NavLink to="/dashboard/staff" className="sidebar-link">
+            <NavLink to="/staff" className="sidebar-link">
               <ShieldCheck size={20} />
               <span>Staff Management</span>
             </NavLink>
