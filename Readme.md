@@ -184,9 +184,9 @@ Displays a custom error page when users attempt to access an invalid or non-exis
 ```text
 src/
 ├── assets/
-│   └── images/
+│   ├── images/
+│   └── ReadmeImages/
 ├── components/
-│   ├── Navbar.jsx
 │   └── Sidebar.jsx
 ├── pages/
 │   ├── AdminDashboard.jsx
@@ -197,7 +197,7 @@ src/
 │   ├── InventoryPage.jsx
 │   ├── InvoiceDetailsPage.jsx
 │   ├── InvoicesPage.jsx
-│   ├── NotFoundPage.jsx
+│   ├── NotFoundPages.jsx
 │   ├── SigninPage.jsx
 │   ├── StaffDashboard.jsx
 │   ├── StaffPage.jsx
