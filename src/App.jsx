@@ -13,6 +13,7 @@ import StaffPage from "./pages/StaffPage";
 import InvoicesPage from "./pages/InvoicesPage";
 import CreateInvoicePage from "./pages/CreateInvoicePage";
 import InvoiceDetailsPage from "./pages/InvoiceDetailsPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
 function App() {
   function getUserFromToken() {
@@ -151,10 +152,7 @@ function App() {
             }
           />
 
-          <Route
-            path="*"
-            element={<Navigate to={user ? "/dashboard" : "/sign-in"} replace />}
-          />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </div>
     </div>
