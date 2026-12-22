@@ -162,6 +162,35 @@ function InvoicesPage({ user }) {
     Math.ceil(filteredInvoices.length / ITEMS_PER_PAGE),
   );
   const safePage = Math.min(currentPage, totalPages);
+  const visiblePages = [];
+
+  if (totalPages <= 7) {
+    for (let i = 1; i <= totalPages; i++) {
+      visiblePages.push(i);
+    }
+  } else if (safePage <= 4) {
+    visiblePages.push(1, 2, 3, 4, 5, "...", totalPages);
+  } else if (safePage >= totalPages - 3) {
+    visiblePages.push(
+      1,
+      "...",
+      totalPages - 4,
+      totalPages - 3,
+      totalPages - 2,
+      totalPages - 1,
+      totalPages,
+    );
+  } else {
+    visiblePages.push(
+      1,
+      "...",
+      safePage - 1,
+      safePage,
+      safePage + 1,
+      "...",
+      totalPages,
+    );
+  }
   const startIndex = (safePage - 1) * ITEMS_PER_PAGE;
   const paginatedInvoices = filteredInvoices.slice(
     startIndex,
@@ -418,9 +447,12 @@ function InvoicesPage({ user }) {
               <ChevronLeft size={16} />
             </button>
 
-            {Array.from({ length: totalPages }, (_, index) => {
-              const pageNumber = index + 1;
-              return (
+            {visiblePages.map((pageNumber, index) =>
+              pageNumber === "..." ? (
+                <span key={`dots-${index}`} className="invoices-page-dots">
+                  ...
+                </span>
+              ) : (
                 <button
                   key={pageNumber}
                   type="button"
@@ -429,8 +461,8 @@ function InvoicesPage({ user }) {
                 >
                   {pageNumber}
                 </button>
-              );
-            })}
+              ),
+            )}
 
             <button
               type="button"

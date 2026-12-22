@@ -410,3 +410,44 @@
     align-items: flex-start;
   }
 }
+
+.invoices-footer {
+  flex-wrap: wrap;
+}
+
+.invoices-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.invoices-page-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 30px;
+  font-size: 13px;
+  color: #81798e;
+}
+
+@media (max-width: 768px) {
+  .invoices-footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .invoices-pagination {
+    gap: 4px;
+  }
+
+  .invoices-page-number,
+  .invoices-page-arrow {
+    width: 28px;
+    height: 28px;
+  }
+}
